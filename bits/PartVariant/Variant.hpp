@@ -5,7 +5,7 @@
 #include "../../PartType.hpp"
 #include "../../bits/registry.hpp"
 #include "../../bits/PartType/DynamicType.hpp"
-#include "../../bits/PartConvert/convertWithRuntime.hpp"
+#include "../../bits/PartConvert/convertRuntime.hpp"
 #include "../../bits/PartSpecifier/StoredDataTypeSpecifier.hpp"
 #include "../../bits/PartSpecifier/LessSpecifier.hpp"
 #include "../../bits/PartSpecifier/EqualSpecifier.hpp"
@@ -792,7 +792,7 @@ namespace fcf{
       return *(result_type*)ptr();
     } else {
       result_type result;
-      convertWithRuntimeSource(&result, ptr(), getDataTypeIndex());
+      convertFromRuntime(&result, ptr(), getDataTypeIndex());
       *this = result;
       return *(result_type*)ptr();
     }
@@ -845,7 +845,7 @@ namespace fcf{
       return ((Variant*)ptr())->cast<ResultType>();
     } else {
       ResultType result;
-      convertWithRuntimeSource(&result, ptr(), getDataTypeIndex());
+      convertFromRuntime(&result, ptr(), getDataTypeIndex());
       return result;
     }
   }
@@ -1140,7 +1140,7 @@ namespace fcf{
     _typeInfo = ti;
 
     if (a_sourceTypeIndex && !a_convertFunction) {
-      convertWithRuntime(ptr(), a_typeIndex, a_sourceData, a_sourceTypeIndex, a_convertOptions);
+      convertRuntime(ptr(), a_typeIndex, a_sourceData, a_sourceTypeIndex, a_convertOptions);
     } else if (a_convertFunction) {
       Error error(false);
       a_convertFunction(ptr(), a_sourceData, a_convertOptions, error);
@@ -1166,7 +1166,7 @@ namespace fcf{
 
     ConvertOptions convertOptions;
     if (a_sourceTypeIndex) {
-      convertWithRuntime(ptr(), a_typeIndex, a_sourceData, a_sourceTypeIndex, convertOptions);
+      convertRuntime(ptr(), a_typeIndex, a_sourceData, a_sourceTypeIndex, convertOptions);
     }
   }
 
