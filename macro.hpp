@@ -36,13 +36,13 @@
   #endif // #ifndef FCF_BASIS_IMPORT
 #endif // #ifdef FCF_IMPORT
 
-#ifndef FCF_BASIS_DELC_EXTERN
+#ifndef FCF_BASIS_EXTERN
   #ifdef FCF_BASIS_IMPLEMENTATION
-    #define FCF_BASIS_DELC_EXTERN
+    #define FCF_BASIS_EXTERN
   #else
-    #define FCF_BASIS_DELC_EXTERN extern
+    #define FCF_BASIS_EXTERN extern
   #endif // #ifdef FCF_BASIS_IMPLEMENTATION
-#endif // #ifndef FCF_BASIS_DELC_EXTERN
+#endif // #ifndef FCF_BASIS_EXTERN
 
 #ifndef FCF_BASIS_API
   #ifdef WIN32

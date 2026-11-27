@@ -51,7 +51,7 @@ namespace fcf {
 FCF_TEMPLATE_SPECIFIER_REGISTRATION((fcf, CallArgumentOptions), InheritanceSpecifier);
 
 #define FCF_SPECIFIER_REGISTRATION_WITH_EXTERN(am_type,  am_specifier)\
-  namespace fcf { FCF_BASIS_DELC_EXTERN template struct TypeImpl<am_type, am_specifier>; }\
+  namespace fcf { FCF_BASIS_EXTERN template struct TypeImpl<am_type, am_specifier>; }\
   FCF_SPECIFIER_REGISTRATION(am_type, am_specifier);
 
 
@@ -372,7 +372,7 @@ namespace fcf { template<> struct Type<std::string, BoolSpecifier> : public Type
     return !a_value->empty();
   }
 }; }
-//namespace fcf { FCF_BASIS_DELC_EXTERN template struct Type<std::string, BoolSpecifier>; }
+//namespace fcf { FCF_BASIS_EXTERN template struct Type<std::string, BoolSpecifier>; }
 FCF_SPECIFIER_REGISTRATION(std::string,  fcf::BoolSpecifier);
 
 
@@ -392,38 +392,38 @@ FCF_TEMPLATE_SPECIFIER_REGISTRATION((fcf, VariantBasic), ResolveSpecifier);
 
 
 namespace fcf { template<size_t InnerBufferSize> struct Type<fcf::VariantBasic<InnerBufferSize>, LessSpecifier> : public TypeImpl<fcf::VariantBasic<InnerBufferSize>, LessSpecifier> {}; }
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, LessSpecifier>; } 
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, LessSpecifier>; }
+namespace fcf { FCF_BASIS_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, LessSpecifier>; } 
+namespace fcf { FCF_BASIS_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, LessSpecifier>; }
 FCF_TEMPLATE_SPECIFIER_REGISTRATION((fcf, VariantBasic), LessSpecifier);
 
 
 namespace fcf { template<size_t InnerBufferSize> struct Type<fcf::VariantBasic<InnerBufferSize>, EqualSpecifier> : public TypeImpl<fcf::VariantBasic<InnerBufferSize>, EqualSpecifier> {}; }
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, EqualSpecifier>; } 
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, EqualSpecifier>; }
+namespace fcf { FCF_BASIS_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, EqualSpecifier>; } 
+namespace fcf { FCF_BASIS_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, EqualSpecifier>; }
 FCF_TEMPLATE_SPECIFIER_REGISTRATION((fcf, VariantBasic), EqualSpecifier);
 
 namespace fcf { template<size_t InnerBufferSize> struct Type<fcf::VariantBasic<InnerBufferSize>, AddSpecifier> : public TypeImpl<fcf::VariantBasic<InnerBufferSize>, AddSpecifier> {}; }
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, AddSpecifier>; } 
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, AddSpecifier>; }
+namespace fcf { FCF_BASIS_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, AddSpecifier>; } 
+namespace fcf { FCF_BASIS_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, AddSpecifier>; }
 FCF_TEMPLATE_SPECIFIER_REGISTRATION((fcf, VariantBasic),  AddSpecifier);
 
 namespace fcf { template<size_t InnerBufferSize> struct Type<fcf::VariantBasic<InnerBufferSize>, SubSpecifier> : public TypeImpl<fcf::VariantBasic<InnerBufferSize>, SubSpecifier> {}; }
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, SubSpecifier>; } 
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, SubSpecifier>; }
+namespace fcf { FCF_BASIS_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, SubSpecifier>; } 
+namespace fcf { FCF_BASIS_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, SubSpecifier>; }
 FCF_TEMPLATE_SPECIFIER_REGISTRATION((fcf, VariantBasic),  SubSpecifier);
 
 namespace fcf { template<size_t InnerBufferSize> struct Type<fcf::VariantBasic<InnerBufferSize>, BoolSpecifier> : public TypeImpl<fcf::VariantBasic<InnerBufferSize>, BoolSpecifier> {}; }
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, BoolSpecifier>; } 
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, BoolSpecifier>; }
+namespace fcf { FCF_BASIS_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, BoolSpecifier>; } 
+namespace fcf { FCF_BASIS_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, BoolSpecifier>; }
 FCF_TEMPLATE_SPECIFIER_REGISTRATION((fcf, VariantBasic),  BoolSpecifier);
 
 namespace fcf { template<size_t InnerBufferSize> struct Type<fcf::VariantBasic<InnerBufferSize>, MulSpecifier> : public TypeImpl<fcf::VariantBasic<InnerBufferSize>, MulSpecifier> {}; }
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, MulSpecifier>; }
+namespace fcf { FCF_BASIS_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, MulSpecifier>; }
 FCF_TEMPLATE_SPECIFIER_REGISTRATION((fcf, VariantBasic),  MulSpecifier);
 
 namespace fcf { template<size_t InnerBufferSize> struct Type<fcf::VariantBasic<InnerBufferSize>, DivSpecifier> : public TypeImpl<fcf::VariantBasic<InnerBufferSize>, DivSpecifier> {}; }
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, DivSpecifier>; } 
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, DivSpecifier>; }
+namespace fcf { FCF_BASIS_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, DivSpecifier>; } 
+namespace fcf { FCF_BASIS_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, DivSpecifier>; }
 FCF_TEMPLATE_SPECIFIER_REGISTRATION((fcf, VariantBasic),  DivSpecifier);
 
 namespace fcf {
@@ -438,8 +438,8 @@ namespace fcf {
   struct Type<VariantBasic<InnerBufferSize>, ContainerAccessSpecifier>: public TypeImpl<VariantBasic<InnerBufferSize>, ContainerAccessSpecifier> {
   };
 } // fcf namespace
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, ContainerAccessSpecifier>; } 
-namespace fcf { FCF_BASIS_DELC_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, ContainerAccessSpecifier>; }
+namespace fcf { FCF_BASIS_EXTERN template struct Type<fcf::VariantBasic<DefaultVariantBufferSize>, ContainerAccessSpecifier>; } 
+namespace fcf { FCF_BASIS_EXTERN template struct TypeImpl<fcf::VariantBasic<DefaultVariantBufferSize>, ContainerAccessSpecifier>; }
 FCF_SPECIFIER_REGISTRATION(fcf::Variant,  fcf::ContainerAccessSpecifier);
 
 
