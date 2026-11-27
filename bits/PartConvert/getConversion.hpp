@@ -10,7 +10,7 @@
 
 namespace fcf {
 
-  FCF_BASIS_DECL_EXPORT ConvertFunction getConversion(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error);
+  FCF_BASIS_API ConvertFunction getConversion(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error);
 
   inline ConvertFunction getConversion(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
     return getConversion(a_destinationTypeIndex, a_sourceTypeIndex, a_error);

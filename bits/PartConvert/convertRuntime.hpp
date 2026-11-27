@@ -63,7 +63,7 @@ namespace fcf {
 
 
 
-  FCF_BASIS_DECL_EXPORT void convertRuntime(void* a_resultData, TypeIndex a_resultTypeIndex, const void* a_sourceData, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error& a_error);
+  FCF_BASIS_API void convertRuntime(void* a_resultData, TypeIndex a_resultTypeIndex, const void* a_sourceData, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error& a_error);
 
   inline void convertRuntime(void* a_resultData, TypeIndex a_resultTypeIndex, const void* a_sourceData, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error&& a_error = Error{true}) {
     convertRuntime(a_resultData, a_resultTypeIndex, a_sourceData, a_sourceTypeIndex, a_options, a_error);

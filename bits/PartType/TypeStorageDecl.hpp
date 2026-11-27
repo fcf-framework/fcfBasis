@@ -16,7 +16,7 @@
 
 namespace fcf {
 
-  class FCF_BASIS_DECL_EXPORT TypeStorage {
+  class FCF_BASIS_API TypeStorage {
     public:
       typedef std::shared_ptr<TypeInfo>          SPTypeInfo;
 
@@ -42,7 +42,7 @@ namespace fcf {
       unsigned int  _ac;
   };
 
-  FCF_BASIS_DECL_EXPORT TypeStorage& getTypeStorage();
+  FCF_BASIS_API TypeStorage& getTypeStorage();
 } // fcf namespace
 
 #endif // #ifndef _FCF_BASIS__BITS__PART_TYPE__TYPE_STORAGE_DEFINITION_HPP___

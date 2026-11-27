@@ -13,7 +13,7 @@ namespace fcf {
    * an external Exception object. If loud is true, raise() also throws
    * the generated exception.
    */
-  struct FCF_BASIS_DECL_EXPORT Error {
+  struct FCF_BASIS_API Error {
     /** @brief If true, raise() throws the generated exception. */
     bool        loud;
 

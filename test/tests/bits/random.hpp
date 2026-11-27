@@ -11,9 +11,9 @@ namespace fcf {
 
   namespace Details {
 
-    FCF_BASIS_DELC_EXTERN FCF_BASIS_DECL_EXPORT std::mt19937* g_randomGenerator;
+    FCF_BASIS_DELC_EXTERN FCF_BASIS_API std::mt19937* g_randomGenerator;
 
-    FCF_BASIS_DECL_EXPORT std::mt19937& getRandomGenerator();
+    FCF_BASIS_API std::mt19937& getRandomGenerator();
 
     #ifdef FCF_BASIS_IMPLEMENTATION
       std::mt19937& getRandomGenerator(){

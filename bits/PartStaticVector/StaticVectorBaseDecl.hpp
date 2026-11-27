@@ -5,9 +5,9 @@
 
 namespace fcf{
 
-  class FCF_BASIS_DECL_EXPORT StaticVectorBase {
+  class FCF_BASIS_API StaticVectorBase {
     protected:
-      struct FCF_BASIS_DECL_EXPORT PrebuildPowSizes {
+      struct FCF_BASIS_API PrebuildPowSizes {
         PrebuildPowSizes(unsigned int a_staticSize, unsigned int a_offsetSize, unsigned int a_stepSize, unsigned int a_stepModuleInt, unsigned int a_stepModuleFrac);
 
         bool isp(size_t a_size);

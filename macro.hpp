@@ -44,19 +44,19 @@
   #endif // #ifdef FCF_BASIS_IMPLEMENTATION
 #endif // #ifndef FCF_BASIS_DELC_EXTERN
 
-#ifndef FCF_BASIS_DECL_EXPORT
+#ifndef FCF_BASIS_API
   #ifdef WIN32
     #if defined(FCF_BASIS_EXPORT)
-      #define FCF_BASIS_DECL_EXPORT __declspec(dllexport)
+      #define FCF_BASIS_API __declspec(dllexport)
     #elif defined(FCF_BASIS_IMPORT)
-      #define FCF_BASIS_DECL_EXPORT __declspec(dllimport)
+      #define FCF_BASIS_API __declspec(dllimport)
     #else
-      #define FCF_BASIS_DECL_EXPORT
+      #define FCF_BASIS_API
     #endif // #if defined(FCF_BASIS_EXPORT)
   #else
-    #define FCF_BASIS_DECL_EXPORT
+    #define FCF_BASIS_API
   #endif // #ifdef WIN32
-#endif // #ifndef FCF_BASIS_DECL_EXPORT
+#endif // #ifndef FCF_BASIS_API
 
 /**
  * @def FCF_FOREACH_METHOD_WRAPPER(am_name, am_class, am_methodName)

@@ -10,7 +10,7 @@
 
 namespace fcf{
 
-  class FCF_BASIS_DECL_EXPORT CallSeekerBase {
+  class FCF_BASIS_API CallSeekerBase {
     protected:
       struct State {
         typedef StaticVector<CallConversion, 8> conversions_type;
