@@ -26,22 +26,16 @@ namespace fcf {
     convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, a_options, a_error);
   }
 
-
-
   template <typename TDestination>
   void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, Error& a_error) {
-    if (std::is_pointer<TDestination>::value && TypeIndexConverter<>::isPointer(a_sourceTypeIndex)) {
-      *(int**)a_destinationData = *(int**)a_source;
-      return;
-    }
-    ConvertFunction convertFunction = getConversionTo<TDestination>(a_sourceTypeIndex);
     ConvertOptions co;
-    convertFunction(a_destinationData, a_source, co, a_error);
+    convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, co, a_error);
   }
 
   template <typename TDestination>
   void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
-    convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, a_error);
+    ConvertOptions co;
+    convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, co, a_error);
   }
 
 
@@ -61,6 +55,18 @@ namespace fcf {
     convertToRuntime(a_destinationData, a_destinationTypeIndex, a_source, a_options, a_error);
   }
 
+  template <typename TSource>
+  void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, Error& a_error) {
+    ConvertOptions co;
+    convertToRuntime(a_destinationData, a_destinationTypeIndex, a_source, co, a_error);
+  }
+
+  template <typename TSource>
+  void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, Error&& a_error = Error{true}) {
+    ConvertOptions co;
+    convertToRuntime(a_destinationData, a_destinationTypeIndex, a_source, co, a_error);
+  }
+
 
 
   FCF_BASIS_API void convertRuntime(void* a_resultData, TypeIndex a_resultTypeIndex, const void* a_sourceData, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error& a_error);
@@ -68,6 +74,17 @@ namespace fcf {
   inline void convertRuntime(void* a_resultData, TypeIndex a_resultTypeIndex, const void* a_sourceData, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error&& a_error = Error{true}) {
     convertRuntime(a_resultData, a_resultTypeIndex, a_sourceData, a_sourceTypeIndex, a_options, a_error);
   }
+
+  inline void convertRuntime(void* a_resultData, TypeIndex a_resultTypeIndex, const void* a_sourceData, TypeIndex a_sourceTypeIndex, Error& a_error) {
+    ConvertOptions co;
+    convertRuntime(a_resultData, a_resultTypeIndex, a_sourceData, a_sourceTypeIndex, co, a_error);
+  }
+
+  inline void convertRuntime(void* a_resultData, TypeIndex a_resultTypeIndex, const void* a_sourceData, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
+    ConvertOptions co;
+    convertRuntime(a_resultData, a_resultTypeIndex, a_sourceData, a_sourceTypeIndex, co, a_error);
+  }
+
 
   #ifdef FCF_BASIS_IMPLEMENTATION
     void convertRuntime(void* a_resultData, TypeIndex a_resultTypeIndex, const void* a_sourceData, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error& a_error) {
