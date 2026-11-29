@@ -4,34 +4,53 @@
 #include <stdexcept>
 #include "ConvertOptions.hpp"
 #include "ConvertFunction.hpp"
-#include "getConversion.hpp"
+#include "getConvertFunction.hpp"
 #include "../../bits/PartType/Type.hpp"
 #include "../../bits/PartType/TypeIndexConverter.hpp"
 #include "../../bits/PartType/TypeStorage.hpp"
 
 namespace fcf {
 
+  /**
+   * @brief Converts data from a generic source to a specific destination type at runtime.
+   *
+   * @tparam TDestination The target type.
+   * @param a_destinationData Pointer to the destination memory.
+   * @param a_source Pointer to the source memory.
+   * @param a_sourceTypeIndex The TypeIndex of the source data.
+   * @param a_options Configuration options for the conversion.
+   * @param a_error Error handler to capture conversion issues.
+   */
   template <typename TDestination>
   void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error& a_error) {
     if (std::is_pointer<TDestination>::value && TypeIndexConverter<>::isPointer(a_sourceTypeIndex)) {
       *(int**)a_destinationData = *(int**)a_source;
       return;
     }
-    ConvertFunction convertFunction = getConversionTo<TDestination>(a_sourceTypeIndex);
+    ConvertFunction convertFunction = getConvertFunctionBySourceIndex<TDestination>(a_sourceTypeIndex);
     convertFunction(a_destinationData, a_source, a_options, a_error);
   }
 
+  /**
+   * @brief Overload of convertFromRuntime with rvalue error reference.
+   */
   template <typename TDestination>
   void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error&& a_error = Error{true}) {
     convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, a_options, a_error);
   }
 
+  /**
+   * @brief Overload of convertFromRuntime with default ConvertOptions.
+   */
   template <typename TDestination>
   void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, Error& a_error) {
     ConvertOptions co;
     convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, co, a_error);
   }
 
+  /**
+   * @brief Overload of convertFromRuntime with default ConvertOptions and rvalue error reference.
+   */
   template <typename TDestination>
   void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
     ConvertOptions co;
@@ -40,27 +59,46 @@ namespace fcf {
 
 
 
+  /**
+   * @brief Converts data from a specific source type to a generic destination at runtime.
+   *
+   * @tparam TSource The source type.
+   * @param a_destinationData Pointer to the destination memory.
+   * @param a_destinationTypeIndex The TypeIndex of the destination data.
+   * @param a_source Pointer to the source memory.
+   * @param a_options Configuration options for the conversion.
+   * @param a_error Error handler to capture conversion issues.
+   */
   template <typename TSource>
   void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, ConvertOptions& a_options, Error& a_error) {
     if (std::is_pointer<TSource>::value && TypeIndexConverter<>::isPointer(a_destinationTypeIndex)){
       *((int**)a_destinationData) = *(int**)a_source;
       return;
     }
-    ConvertFunction convertFunction = getConversionFrom<TSource>(a_destinationTypeIndex);
+    ConvertFunction convertFunction = getConvertFunctionByDestinationIndex<TSource>(a_destinationTypeIndex);
     convertFunction(a_destinationData, a_source, a_options, a_error);
   }
 
+  /**
+   * @brief Overload of convertToRuntime with rvalue error reference.
+   */
   template <typename TSource>
   void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, ConvertOptions& a_options, Error&& a_error = Error{true}) {
     convertToRuntime(a_destinationData, a_destinationTypeIndex, a_source, a_options, a_error);
   }
 
+  /**
+   * @brief Overload of convertToRuntime with default ConvertOptions.
+   */
   template <typename TSource>
   void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, Error& a_error) {
     ConvertOptions co;
     convertToRuntime(a_destinationData, a_destinationTypeIndex, a_source, co, a_error);
   }
 
+  /**
+   * @brief Overload of convertToRuntime with default ConvertOptions and rvalue error reference.
+   */
   template <typename TSource>
   void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, Error&& a_error = Error{true}) {
     ConvertOptions co;
@@ -69,17 +107,36 @@ namespace fcf {
 
 
 
+  /**
+   * @brief Performs a generic runtime conversion between two types identified by their TypeIndex.
+   *
+   * @param a_resultData Pointer to the destination memory.
+   * @param a_resultTypeIndex The TypeIndex of the destination.
+   * @param a_sourceData Pointer to the source memory.
+   * @param a_sourceTypeIndex The TypeIndex of the source.
+   * @param a_options Configuration options for the conversion.
+   * @param a_error Error handler to capture conversion issues.
+   */
   FCF_BASIS_API void convertRuntime(void* a_resultData, TypeIndex a_resultTypeIndex, const void* a_sourceData, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error& a_error);
 
+  /**
+   * @brief Inline wrapper for convertRuntime with rvalue error reference.
+   */
   inline void convertRuntime(void* a_resultData, TypeIndex a_resultTypeIndex, const void* a_sourceData, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error&& a_error = Error{true}) {
     convertRuntime(a_resultData, a_resultTypeIndex, a_sourceData, a_sourceTypeIndex, a_options, a_error);
   }
 
+  /**
+   * @brief Inline wrapper for convertRuntime with default ConvertOptions.
+   */
   inline void convertRuntime(void* a_resultData, TypeIndex a_resultTypeIndex, const void* a_sourceData, TypeIndex a_sourceTypeIndex, Error& a_error) {
     ConvertOptions co;
     convertRuntime(a_resultData, a_resultTypeIndex, a_sourceData, a_sourceTypeIndex, co, a_error);
   }
 
+  /**
+   * @brief Inline wrapper for convertRuntime with default ConvertOptions and rvalue error reference.
+   */
   inline void convertRuntime(void* a_resultData, TypeIndex a_resultTypeIndex, const void* a_sourceData, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
     ConvertOptions co;
     convertRuntime(a_resultData, a_resultTypeIndex, a_sourceData, a_sourceTypeIndex, co, a_error);

@@ -6,6 +6,15 @@
 
 namespace fcf {
 
+  /**
+   * @brief Converts a source value to a new destination value.
+   *
+   * @tparam TResult The target type.
+   * @tparam TSource The source type.
+   * @param a_source The source value.
+   * @param a_error Error handler to capture conversion issues.
+   * @return The converted value of type TResult.
+   */
   template <typename TResult, typename TSource>
   TResult convert(const TSource& a_source, Error& a_error) {
     TResult result;
@@ -14,6 +23,9 @@ namespace fcf {
     return result;
   }
 
+  /**
+   * @brief Overload of convert that returns a new value with rvalue error.
+   */
   template <typename TResult, typename TSource>
   inline TResult convert(const TSource& a_source, Error&& a_error = Error{true}) {
     return convert<TResult>(a_source, a_error);
@@ -21,6 +33,16 @@ namespace fcf {
 
 
 
+  /**
+   * @brief Converts a source value to a new destination value using specific options.
+   *
+   * @tparam TResult The target type.
+   * @tparam TSource The source type.
+   * @param a_source The source value.
+   * @param a_options Configuration options for the conversion.
+   * @param a_error Error handler to capture conversion issues.
+   * @return The converted value of type TResult.
+   */
   template <typename TResult, typename TSource>
   TResult convert(const TSource& a_source, ConvertOptions& a_options, Error& a_error) {
     TResult result;
@@ -28,6 +50,9 @@ namespace fcf {
     return result;
   }
 
+  /**
+   * @brief Overload of convert that returns a new value with options and rvalue error.
+   */
   template <typename TResult, typename TSource>
   inline TResult convert(const TSource& a_source, ConvertOptions& a_options, Error&& a_error = Error{true}) {
     return convert<TResult>(a_source, a_options, a_error);
@@ -35,11 +60,24 @@ namespace fcf {
 
 
 
+  /**
+   * @brief Converts a source value into an existing destination object.
+   *
+   * @tparam TDest The target type.
+   * @tparam TSource The source type.
+   * @param a_dst The destination object to be updated.
+   * @param a_source The source value.
+   * @param a_options Configuration options for the conversion.
+   * @param a_error Error handler to capture conversion issues.
+   */
   template <typename TDest, typename TSource>
   void convert(TDest& a_dst, const TSource& a_source, ConvertOptions& a_options, Error& a_error) {
     ConvertSelector<TDest, TSource>()(a_dst, a_source, a_options, a_error);
   }
 
+  /**
+   * @brief Overload of convert into existing destination with rvalue error.
+   */
   template <typename TDest, typename TSource>
   inline void convert(TDest& a_dst, const TSource& a_source, ConvertOptions& a_options, Error&& a_error = Error{true}) {
     convert(a_dst, a_source, a_options, a_error);
@@ -47,12 +85,24 @@ namespace fcf {
 
 
 
+  /**
+   * @brief Converts a source value into an existing destination object using default options.
+   *
+   * @tparam TDest The target type.
+   * @tparam TSource The source type.
+   * @param a_dst The destination object to be updated.
+   * @param a_source The source value.
+   * @param a_error Error handler to capture conversion issues.
+   */
   template <typename TDest, typename TSource>
   void convert(TDest& a_dst, const TSource& a_source, Error& a_error) {
     ConvertOptions co;
     ConvertSelector<TDest, TSource>()(a_dst, a_source, co, a_error);
   }
 
+  /**
+   * @brief Overload of convert into existing destination with default options and rvalue error.
+   */
   template <typename TDest, typename TSource>
   inline void convert(TDest& a_dst, const TSource& a_source, Error&& a_error = Error{true}) {
     return convert(a_dst, a_source, a_error);
