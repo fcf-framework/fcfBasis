@@ -10,8 +10,24 @@
 
 namespace fcf {
 
+  /**
+   * @brief Retrieves the conversion function for the given destination and source type indices.
+   *
+   * @param a_destinationTypeIndex The TypeIndex of the destination type.
+   * @param a_sourceTypeIndex The TypeIndex of the source type.
+   * @param a_error Error handler to capture errors if no conversion is found.
+   * @return ConvertFunction The function pointer for conversion, or 0 if not found.
+   */
   FCF_BASIS_API ConvertFunction getConversion(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error);
 
+  /**
+   * @brief Retrieves the conversion function for the given destination and source type indices (rvalue error).
+   *
+   * @param a_destinationTypeIndex The TypeIndex of the destination type.
+   * @param a_sourceTypeIndex The TypeIndex of the source type.
+   * @param a_error Rvalue reference to an error handler.
+   * @return ConvertFunction The function pointer for conversion, or 0 if not found.
+   */
   inline ConvertFunction getConversion(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
     return getConversion(a_destinationTypeIndex, a_sourceTypeIndex, a_error);
   }
@@ -40,8 +56,14 @@ namespace fcf {
     }
   #endif
 
-
-
+  /**
+   * @brief Retrieves the conversion function for a specific destination type using the source's TypeIndex.
+   *
+   * @tparam TDestination The target type.
+   * @param a_sourceTypeIndex The TypeIndex of the source data.
+   * @param a_error Error handler to capture errors if no conversion is found.
+   * @return ConvertFunction The function pointer for conversion, or 0 if not found.
+   */
   template <typename TDestination>
   ConvertFunction getConvertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, Error& a_error){
     a_sourceTypeIndex = TypeIndexConverter<>::getDataIndex(a_sourceTypeIndex);
@@ -57,13 +79,27 @@ namespace fcf {
     return (ConvertFunction)convIt->second;
   }
 
+  /**
+   * @brief Retrieves the conversion function for a specific destination type using the source's TypeIndex (rvalue error).
+   *
+   * @tparam TDestination The target type.
+   * @param a_sourceTypeIndex The TypeIndex of the source data.
+   * @param a_error Rvalue reference to an error handler.
+   * @return ConvertFunction The function pointer for conversion, or 0 if not found.
+   */
   template <typename TDestination>
   inline ConvertFunction getConvertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}){
     return getConvertFunctionBySourceIndex<TDestination>(a_sourceTypeIndex, a_error);
   }
 
-
-
+  /**
+   * @brief Retrieves the conversion function for a specific source type using the destination's TypeIndex.
+   *
+   * @tparam TSource The source type.
+   * @param a_destinationTypeIndex The TypeIndex of the destination data.
+   * @param a_error Error handler to capture errors if no conversion is found.
+   * @return ConvertFunction The function pointer for conversion, or 0 if not found.
+   */
   template <typename TSource>
   ConvertFunction getConvertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, Error& a_error){
     a_destinationTypeIndex = TypeIndexConverter<>::getDataIndex(a_destinationTypeIndex);
@@ -79,11 +115,18 @@ namespace fcf {
     return (ConvertFunction)convIt->second;
   }
 
+  /**
+   * @brief Retrieves the conversion function for a specific source type using the destination's TypeIndex (rvalue error).
+   *
+   * @tparam TSource The source type.
+   * @param a_destinationTypeIndex The TypeIndex of the destination data.
+   * @param a_error Rvalue reference to an error handler.
+   * @return ConvertFunction The function pointer for conversion, or 0 if not found.
+   */
   template <typename TSource>
   inline ConvertFunction getConvertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, Error&& a_error = Error{true}) {
     return getConvertFunctionByDestinationIndex<TSource>(a_destinationTypeIndex, a_error);
   }
-
 
 } // fcf namespace
 
