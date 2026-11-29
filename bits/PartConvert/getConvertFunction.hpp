@@ -18,7 +18,7 @@ namespace fcf {
    * @param a_error Error handler to capture errors if no conversion is found.
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
-  FCF_BASIS_API ConvertFunction getConversion(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error);
+  FCF_BASIS_API ConvertFunction getConvertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error);
 
   /**
    * @brief Retrieves the conversion function for the given destination and source type indices (rvalue error).
@@ -28,12 +28,12 @@ namespace fcf {
    * @param a_error Rvalue reference to an error handler.
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
-  inline ConvertFunction getConversion(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
-    return getConversion(a_destinationTypeIndex, a_sourceTypeIndex, a_error);
+  inline ConvertFunction getConvertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
+    return getConvertFunction(a_destinationTypeIndex, a_sourceTypeIndex, a_error);
   }
 
   #ifdef FCF_BASIS_IMPLEMENTATION
-    ConvertFunction getConversion(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error) {
+    ConvertFunction getConvertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error) {
       a_destinationTypeIndex = TypeIndexConverter<>::getDataIndex(a_destinationTypeIndex);
       a_sourceTypeIndex = TypeIndexConverter<>::getDataIndex(a_sourceTypeIndex);
       do {

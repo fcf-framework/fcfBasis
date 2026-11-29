@@ -149,7 +149,7 @@ namespace fcf {
         *((int**)a_resultData) = *(int**)a_sourceData;
         return;
       }
-      ConvertFunction convertFunction = getConversion(a_resultTypeIndex, a_sourceTypeIndex, a_error);
+      ConvertFunction convertFunction = getConvertFunction(a_resultTypeIndex, a_sourceTypeIndex, a_error);
       if (a_error) {
         return;
       }
