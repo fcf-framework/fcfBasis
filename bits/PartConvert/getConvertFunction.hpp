@@ -42,7 +42,7 @@ namespace fcf {
           break;
         const ::fcf::TypeInfo::ConvertersType& converters = pti->converters; 
         ::fcf::TypeInfo::ConvertersType::const_iterator convIt = converters.find(a_destinationTypeIndex);
-        if (convIt == converters.end()) {
+        if (convIt == converters.end() || !convIt->second) {
           break;
         }
         return (ConvertFunction)convIt->second;
@@ -69,7 +69,7 @@ namespace fcf {
     a_sourceTypeIndex = TypeIndexConverter<>::getDataIndex(a_sourceTypeIndex);
     const ::fcf::TypeInfo::ConvertersType& converters = Type<TDestination>().backConverters(); 
     ::fcf::TypeInfo::ConvertersType::const_iterator convIt = converters.find(a_sourceTypeIndex);
-    if (convIt == converters.end()) {
+    if (convIt == converters.end() || !convIt->second) {
       const TypeInfo* destinationTypeInfo = Type<TDestination>().typeInfo();
       const TypeInfo* sourceTypeInfo = getTypeInfo(a_sourceTypeIndex, 0);
       const char*     sourceTypeName = sourceTypeInfo ? sourceTypeInfo->name.c_str() : "(Invalid type index)";
@@ -105,7 +105,7 @@ namespace fcf {
     a_destinationTypeIndex = TypeIndexConverter<>::getDataIndex(a_destinationTypeIndex);
     const ::fcf::TypeInfo::ConvertersType& converters = Type<TSource>().converters(); 
     ::fcf::TypeInfo::ConvertersType::const_iterator convIt = converters.find(a_destinationTypeIndex);
-    if (convIt == converters.end()) {
+    if (convIt == converters.end() || !convIt->second) {
       const TypeInfo* destinationTypeInfo = getTypeInfo(a_destinationTypeIndex, 0);
       const char*     destinationTypeName = destinationTypeInfo ? destinationTypeInfo->name.c_str() : "(Invalid type index)";
       const TypeInfo* sourceTypeInfo = Type<TSource>().typeInfo();
