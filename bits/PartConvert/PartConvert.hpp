@@ -11,7 +11,7 @@
 #include "convertRuntime.hpp"
 #include "ConvertSelector.hpp"
 #include "DefaultConvertMode.hpp"
-#include "getConvertFunction.hpp"
+#include "convertFunctionFunction.hpp"
 #include "NDetails/registry.hpp"
 
 

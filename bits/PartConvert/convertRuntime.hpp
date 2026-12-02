@@ -4,7 +4,7 @@
 #include <stdexcept>
 #include "ConvertOptions.hpp"
 #include "ConvertFunction.hpp"
-#include "getConvertFunction.hpp"
+#include "convertFunctionFunction.hpp"
 #include "../../bits/PartType/Type.hpp"
 #include "../../bits/PartType/TypeIndexConverter.hpp"
 #include "../../bits/PartType/TypeStorage.hpp"
@@ -27,8 +27,8 @@ namespace fcf {
       *(int**)a_destinationData = *(int**)a_source;
       return;
     }
-    ConvertFunction convertFunction = getConvertFunctionBySourceIndex<TDestination>(a_sourceTypeIndex);
-    convertFunction(a_destinationData, a_source, a_options, a_error);
+    ConvertFunction convFunction = convertFunctionBySourceIndex<TDestination>(a_sourceTypeIndex);
+    convFunction(a_destinationData, a_source, a_options, a_error);
   }
 
   /**
@@ -75,8 +75,8 @@ namespace fcf {
       *((int**)a_destinationData) = *(int**)a_source;
       return;
     }
-    ConvertFunction convertFunction = getConvertFunctionByDestinationIndex<TSource>(a_destinationTypeIndex);
-    convertFunction(a_destinationData, a_source, a_options, a_error);
+    ConvertFunction convFunction = convertFunctionByDestinationIndex<TSource>(a_destinationTypeIndex);
+    convFunction(a_destinationData, a_source, a_options, a_error);
   }
 
   /**
@@ -149,11 +149,11 @@ namespace fcf {
         *((int**)a_resultData) = *(int**)a_sourceData;
         return;
       }
-      ConvertFunction convertFunction = getConvertFunction(a_resultTypeIndex, a_sourceTypeIndex, a_error);
+      ConvertFunction convFunction = ::fcf::convertFunction(a_resultTypeIndex, a_sourceTypeIndex, a_error);
       if (a_error) {
         return;
       }
-      convertFunction(a_resultData, a_sourceData, a_options, a_error);
+      convFunction(a_resultData, a_sourceData, a_options, a_error);
     }
   #endif
 

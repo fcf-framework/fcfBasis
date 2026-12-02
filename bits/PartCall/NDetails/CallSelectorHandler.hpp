@@ -463,8 +463,8 @@ namespace fcf {
             TypeIndex rtypeIndex       = rightIt->first.pacodes[a_argumentIndex];
             TypeIndex rtypeSimpleIndex = BaseFunctionSignature::getSimpleType(rtypeIndex);
             TypeIndex converTypeIndex  = a_isPointerMode ? TypeIndexConverter<>::removeLevelPointer(rtypeSimpleIndex) : rtypeSimpleIndex;
-            ConvertFunction convertFunction = getConvertFunction(converTypeIndex, a_clearTypeIndex, Error{});
-            if (convertFunction) {
+            ConvertFunction convFunction = convertFunction(converTypeIndex, a_clearTypeIndex, Error{});
+            if (convFunction) {
               bool popReqArgFlag = false;
               bool ignore = false;
 
@@ -486,7 +486,7 @@ namespace fcf {
                 curnode.conversion.type = rtypeSimpleIndex;
                 curnode.conversion.mode = a_isPointerMode ? CCM_PTR_CONVERT : CCM_CONVERT;
                 curnode.conversion.invariantIteration = true;
-                curnode.conversion.converter = (void*)convertFunction;
+                curnode.conversion.converter = (void*)convFunction;
                 if (a_node){
                   a_node->next = &curnode;
                   curnode.prev = a_node;
@@ -518,8 +518,8 @@ namespace fcf {
             TypeIndex rtypeIndex = leftIt->first.pacodes[a_argumentIndex];
             TypeIndex rtypeSimpleIndex = BaseFunctionSignature::getSimpleType(rtypeIndex);
             TypeIndex converTypeIndex  = a_isPointerMode ? TypeIndexConverter<>::removeLevelPointer(rtypeSimpleIndex) : rtypeSimpleIndex;
-            ConvertFunction convertFunction = getConvertFunction(converTypeIndex, a_clearTypeIndex, Error{});
-            if (convertFunction){
+            ConvertFunction convFunction = convertFunction(converTypeIndex, a_clearTypeIndex, Error{});
+            if (convFunction){
               bool popReqArgFlag = false;
               bool ignore = false;
 
@@ -541,7 +541,7 @@ namespace fcf {
                 curnode.conversion.type = rtypeSimpleIndex;
                 curnode.conversion.mode = a_isPointerMode ? CCM_PTR_CONVERT : CCM_CONVERT;
                 curnode.conversion.invariantIteration = true;
-                curnode.conversion.converter = (void*)convertFunction;
+                curnode.conversion.converter = (void*)convFunction;
                 if (a_node){
                   a_node->next = &curnode;
                   curnode.prev = a_node;

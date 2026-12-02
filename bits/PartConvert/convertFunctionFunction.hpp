@@ -1,5 +1,5 @@
-#ifndef _FCF_BASIS__BITS__PART_CONVERT__GET_CONVERT_FUNCTION_HPP___
-#define _FCF_BASIS__BITS__PART_CONVERT__GET_CONVERT_FUNCTION_HPP___
+#ifndef _FCF_BASIS__BITS__PART_CONVERT__CONVERT_FUNCTION_FUNCTION_HPP___
+#define _FCF_BASIS__BITS__PART_CONVERT__CONVERT_FUNCTION_FUNCTION_HPP___
 
 #include <type_traits>
 #include "../../macro.hpp"
@@ -18,7 +18,7 @@ namespace fcf {
    * @param a_error Error handler to capture errors if no conversion is found.
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
-  FCF_BASIS_API ConvertFunction getConvertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error);
+  FCF_BASIS_API ConvertFunction convertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error);
 
   /**
    * @brief Retrieves the conversion function for the given destination and source type indices (rvalue error).
@@ -28,12 +28,12 @@ namespace fcf {
    * @param a_error Rvalue reference to an error handler.
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
-  inline ConvertFunction getConvertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
-    return getConvertFunction(a_destinationTypeIndex, a_sourceTypeIndex, a_error);
+  inline ConvertFunction convertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
+    return convertFunction(a_destinationTypeIndex, a_sourceTypeIndex, a_error);
   }
 
   #ifdef FCF_BASIS_IMPLEMENTATION
-    ConvertFunction getConvertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error) {
+    ConvertFunction convertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error) {
       a_destinationTypeIndex = TypeIndexConverter<>::getDataIndex(a_destinationTypeIndex);
       a_sourceTypeIndex = TypeIndexConverter<>::getDataIndex(a_sourceTypeIndex);
       do {
@@ -65,7 +65,7 @@ namespace fcf {
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
   template <typename TDestination>
-  ConvertFunction getConvertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, Error& a_error){
+  ConvertFunction convertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, Error& a_error){
     a_sourceTypeIndex = TypeIndexConverter<>::getDataIndex(a_sourceTypeIndex);
     const ::fcf::TypeInfo::ConvertersType& converters = Type<TDestination>().backConverters(); 
     ::fcf::TypeInfo::ConvertersType::const_iterator convIt = converters.find(a_sourceTypeIndex);
@@ -88,8 +88,8 @@ namespace fcf {
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
   template <typename TDestination>
-  inline ConvertFunction getConvertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}){
-    return getConvertFunctionBySourceIndex<TDestination>(a_sourceTypeIndex, a_error);
+  inline ConvertFunction convertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}){
+    return convertFunctionBySourceIndex<TDestination>(a_sourceTypeIndex, a_error);
   }
 
   /**
@@ -101,7 +101,7 @@ namespace fcf {
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
   template <typename TSource>
-  ConvertFunction getConvertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, Error& a_error){
+  ConvertFunction convertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, Error& a_error){
     a_destinationTypeIndex = TypeIndexConverter<>::getDataIndex(a_destinationTypeIndex);
     const ::fcf::TypeInfo::ConvertersType& converters = Type<TSource>().converters(); 
     ::fcf::TypeInfo::ConvertersType::const_iterator convIt = converters.find(a_destinationTypeIndex);
@@ -124,10 +124,10 @@ namespace fcf {
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
   template <typename TSource>
-  inline ConvertFunction getConvertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, Error&& a_error = Error{true}) {
-    return getConvertFunctionByDestinationIndex<TSource>(a_destinationTypeIndex, a_error);
+  inline ConvertFunction convertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, Error&& a_error = Error{true}) {
+    return convertFunctionByDestinationIndex<TSource>(a_destinationTypeIndex, a_error);
   }
 
 } // fcf namespace
 
-#endif // #ifndef _FCF_BASIS__BITS__PART_CONVERT__GET_CONVERT_FUNCTION_HPP___
+#endif // #ifndef _FCF_BASIS__BITS__PART_CONVERT__CONVERT_FUNCTION_FUNCTION_HPP___
