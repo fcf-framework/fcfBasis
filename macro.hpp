@@ -485,44 +485,21 @@
 #endif
 
 
-/**
- * @def FCF_CONVERTERS_REGISTRATION_FORCE(am_crossGroup, am_type, am_enableToConversion, am_enableFromConversion)
- * @brief Forced registration of converters for a group of types.
- * @details Performs type registration regardless of the FCF_BASIS_IMPLEMENTATION state.
- * @param am_crossGroup Name of the converter group.
- * @param am_type The type to register.
- * @param am_enableToConversion Flag to enable conversion "to" this type.
- * @param am_enableFromConversion Flag to enable conversion "from" this type.
- */
-#ifndef FCF_CONVERTERS_REGISTRATION_FORCE
-#define FCF_CONVERTERS_REGISTRATION_FORCE(am_crossGroup, am_type, am_enableToConversion, am_enableFromConversion) \
+
+#ifndef FCF_CONVERTER_GROUP
+#define FCF_CONVERTER_GROUP(am_crossGroup, am_type, ...) \
       namespace fcf { \
         namespace NDetails { \
           template <>\
-          struct ConvertersRegistrarMarker<am_crossGroup, ConvertersRegistrarMarkerEnd<am_crossGroup, __COUNTER__>::value > {\
+          struct ConverterGroupItemRegistrarMarker<am_crossGroup, ConverterGroupItemRegistrarMarkerEnd<am_crossGroup, __COUNTER__>::value > {\
             typedef am_type type;\
-            enum { fromConversion = am_enableFromConversion };\
-            enum { toConversion = am_enableToConversion };\
+            enum { ENABLE_FRONT_CONVERT = ConverterGroupItemRegistrarFlags<__VA_ARGS__>::ENABLE_FRONT_CONVERT  };\
+            enum { ENABLE_BACK_CONVERT  = ConverterGroupItemRegistrarFlags<__VA_ARGS__>::ENABLE_BACK_CONVERT  };\
           };\
-          ConvertersRegistrarInitializer<am_crossGroup, __COUNTER__, am_type, ConvertersRegistrarMarkerEnd<am_crossGroup, __COUNTER__>::value, am_enableToConversion, am_enableFromConversion> _FCF_BASIS_VARNAME(_g_converters_registrar, __COUNTER__);\
         }\
       }
 #endif
 
-/**
- * @def FCF_CONVERTERS_REGISTRATION(am_crossGroup, am_type, am_enableToConversion, am_enableFromConversion)
- * @brief Registration of converters for a group of types. If FCF_BASIS_IMPLEMENTATION is not defined, the macro expands to an empty action.
- * @param am_crossGroup Name of the converter group.
- * @param am_type The type to register.
- * @param am_enableToConversion Flag to enable conversion "to" this type.
- * @param am_enableFromConversion Flag to enable conversion "from" this type.
- */
-#ifdef FCF_BASIS_IMPLEMENTATION
-  #define FCF_CONVERTERS_REGISTRATION(am_crossGroup, am_type, am_enableToConversion, am_enableFromConversion) \
-    FCF_CONVERTERS_REGISTRATION_FORCE(am_crossGroup, am_type, am_enableToConversion, am_enableFromConversion)
-#else
-  #define FCF_CONVERTERS_REGISTRATION(am_crossGroup, am_type, am_enableToConversion, am_enableFromConversion)
-#endif
 
 
 /**
@@ -536,7 +513,7 @@
   namespace fcf { \
     namespace NDetails { \
       namespace {\
-        ::fcf::ConverterRegistration<am_destinationType, am_sourceType> _FCF_BASIS_VARNAME(_g_fcf_convert_registration, __COUNTER__);\
+        ::fcf::ConverterRegistration<am_destinationType, am_sourceType, __COUNTER__> _FCF_BASIS_VARNAME(_g_fcf_convert_registration, __COUNTER__);\
       }\
     }\
   }\

@@ -3,10 +3,7 @@
 
 namespace fcf{
 
-  template <typename TDestination, typename TSource>
-  inline void converterRegistration();
-
-  template <typename TDestination, typename TSource>
+  template <typename TDestination, typename TSource, int UnstaticCounter>
   struct ConverterRegistration;
 
 } // fcf namespace

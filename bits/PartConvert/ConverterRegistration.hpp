@@ -1,27 +1,18 @@
 #ifndef _FCF_BASIS__BITS__PART_CONVERT__CONVERT_REGISTRATION_HPP___
 #define _FCF_BASIS__BITS__PART_CONVERT__CONVERT_REGISTRATION_HPP___
 
-#include "NDetails/convertWrapper.hpp"
-#include "../../bits/PartType/Type.hpp"
+#include "converterRegistrationFunction.hpp"
+#include "NDetails/ConverterRegistrar.hpp"
 
 namespace fcf{
 
-  FCF_ATTRIBUTE_MINIMIZE_BEGIN
-  template <typename TDestination, typename TSource>
-  inline void FCF_ATTRIBUTE_MINIMIZE converterRegistration() {
-    TypeInfo* srcti = Type<TSource>()._info;
-    TypeInfo* dstti = Type<TDestination>()._info;
-    srcti->converters[dstti->index] = (ConvertFunction)NDetails::convertWrapper<TDestination, TSource>;
-    dstti->backConverters[srcti->index] = (ConvertFunction)NDetails::convertWrapper<TDestination, TSource>;
-  }
-  FCF_ATTRIBUTE_MINIMIZE_END
-
-  template <typename TDestination, typename TSource>
-  struct ConverterRegistration{
+  template <typename TDestination, typename TSource, int UnstaticCounter>
+  struct ConverterRegistration {
     inline ConverterRegistration() {
-      converterRegistration<TDestination, TSource>();
+      NDetails::ConverterRegistrar<TDestination, TSource, UnstaticCounter>();
     }
   };
+
 
 } // fcf namespace
 

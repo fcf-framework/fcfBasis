@@ -27,18 +27,18 @@ FCF_TYPE_REGISTRATION(fcf::CallOptions, "fcf::CallOptions", 0);
 
 FCF_TYPE_REGISTRATION(fcf::ContainerAccessSpecifier, "fcf::ContainerAccessSpecifier", 0);
 FCF_TYPE_REGISTRATION(fcf::MinMaxSpecifier,          "fcf::MinMaxSpecifier", 0);
-FCF_TYPE_REGISTRATION(fcf::ValueSpecifier,           "fcf::ValueSpecifier",  0);
-FCF_TYPE_REGISTRATION(fcf::StoredDataTypeSpecifier,  "fcf::StoredDataTypeSpecifier",  0);
-FCF_TYPE_REGISTRATION(fcf::ResolveData,                 "fcf::ResolveData",  0);
-FCF_TYPE_REGISTRATION(fcf::ResolveSpecifier,         "fcf::ResolveSpecifier",  0);
-FCF_TYPE_REGISTRATION(fcf::LessSpecifier,            "fcf::LessSpecifier",  0);
-FCF_TYPE_REGISTRATION(fcf::EqualSpecifier,           "fcf::EqualSpecifier",  0);
-FCF_TYPE_REGISTRATION(fcf::AddSpecifier,             "fcf::AddSpecifier",  0);
-FCF_TYPE_REGISTRATION(fcf::SubSpecifier,             "fcf::SubSpecifier",  0);
-FCF_TYPE_REGISTRATION(fcf::MulSpecifier,             "fcf::MulSpecifier",  0);
-FCF_TYPE_REGISTRATION(fcf::DivSpecifier,             "fcf::DivSpecifier",  0);
-FCF_TYPE_REGISTRATION(fcf::BoolSpecifier,            "fcf::BoolSpecifier",  0);
-FCF_TYPE_REGISTRATION(fcf::InheritanceSpecifier,     "fcf::InheritanceSpecifier",  0);
+FCF_TYPE_REGISTRATION(fcf::ValueSpecifier,           "fcf::ValueSpecifier", 0);
+FCF_TYPE_REGISTRATION(fcf::StoredDataTypeSpecifier,  "fcf::StoredDataTypeSpecifier", 0);
+FCF_TYPE_REGISTRATION(fcf::ResolveData,              "fcf::ResolveData", 0);
+FCF_TYPE_REGISTRATION(fcf::ResolveSpecifier,         "fcf::ResolveSpecifier", 0);
+FCF_TYPE_REGISTRATION(fcf::LessSpecifier,            "fcf::LessSpecifier", 0);
+FCF_TYPE_REGISTRATION(fcf::EqualSpecifier,           "fcf::EqualSpecifier", 0);
+FCF_TYPE_REGISTRATION(fcf::AddSpecifier,             "fcf::AddSpecifier", 0);
+FCF_TYPE_REGISTRATION(fcf::SubSpecifier,             "fcf::SubSpecifier", 0);
+FCF_TYPE_REGISTRATION(fcf::MulSpecifier,             "fcf::MulSpecifier", 0);
+FCF_TYPE_REGISTRATION(fcf::DivSpecifier,             "fcf::DivSpecifier", 0);
+FCF_TYPE_REGISTRATION(fcf::BoolSpecifier,            "fcf::BoolSpecifier", 0);
+FCF_TYPE_REGISTRATION(fcf::InheritanceSpecifier,     "fcf::InheritanceSpecifier", 0);
 
 
 FCF_TEMPLATE_TYPE_REGISTRATION((fcf, CallArgumentOptions), "fcf::CallArgumentOptions", (unsigned int Flags), (Flags), ( std::to_string(Flags) ));

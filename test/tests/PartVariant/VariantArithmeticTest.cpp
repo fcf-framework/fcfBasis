@@ -25,6 +25,8 @@ namespace FcfTest {
       }
       {
         fcf::Variant v1(1);
+        fcf::Variant vr("2");
+        FCF_TEST(vr.as<int>() == 2, vr);
         v1 += "2";
         FCF_TEST(v1.get<int>() == 3, v1);
         FCF_TEST(v1 == 3, v1);

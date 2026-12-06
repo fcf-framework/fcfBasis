@@ -1393,7 +1393,8 @@ namespace fcf{
     try {
       Variant buffer(selfDataIndex, &a_value, argTypeIndex);
       dde.typeInfo->template specifierCall<TSpecifier>()(dde.ptr, dde.ptr, buffer.ptr());
-    } catch(...) {
+    } catch(std::exception& e) {
+      std::cout << e.what()<< std::endl;
     }
 
     return *this;
