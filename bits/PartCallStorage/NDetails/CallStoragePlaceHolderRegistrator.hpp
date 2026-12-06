@@ -120,7 +120,7 @@ namespace fcf{
             specifierIndex = 0;
           }
 
-          if (!TSignature::ArgIndex) {
+          if (TSignature::ArgIndex == 0) {
             return;
           }
 

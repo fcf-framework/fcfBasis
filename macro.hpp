@@ -4,6 +4,17 @@
 #include <stdexcept>
 
 /**
+ * @brief Disables the GCC diagnostic about completing an incomplete type in a SFINAE context.
+ * @details The framework detects registered partial specializations of
+ *          fcf::NDetails::Declarations<...>::PartialSpecifierRegistrar by probing them with an
+ *          incomplete type inside a SFINAE context. GCC reports -Wsfinae-incomplete when such a
+ *          type is completed later, so this diagnostic is disabled for the framework code.
+ */
+#if defined(__GNUC__) && !defined(__clang__)
+  #pragma GCC diagnostic ignored "-Wsfinae-incomplete"
+#endif
+
+/**
  * @def FCF_IMPLEMENTATION
  * @brief Switch to activate the implementation of all framework libraries.
  * If defined, automatically defines FCF_BASIS_IMPLEMENTATION.

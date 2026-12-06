@@ -51,7 +51,7 @@ void converterNestedGroupTest() {
     ConverterNestedGroupTestStruct srcValue{999};
     fcf::convertRuntime(&dstValue, fcf::Type<CurentType>().index(), &srcValue, fcf::Type<ConverterNestedGroupTestStruct>().index());
     FCF_TEST(dstValue == 999, dstValue);
-    FCF_TEST(dstValue == srcValue.value, dstValue, srcValue.value);
+    FCF_TEST(dstValue == (Ty)srcValue.value, dstValue, srcValue.value);
   }
   {
     typedef Ty CurentType;
@@ -59,7 +59,7 @@ void converterNestedGroupTest() {
     CurentType srcValue{999};
     fcf::convertRuntime(&dstValue, fcf::Type<ConverterNestedGroupTestStruct>().index(), &srcValue, fcf::Type<CurentType>().index());
     FCF_TEST(dstValue.value == 999, dstValue.value);
-    FCF_TEST(dstValue.value == srcValue, dstValue.value, srcValue);
+    FCF_TEST((Ty)dstValue.value == srcValue, dstValue.value, srcValue);
   }
 }
 

@@ -117,8 +117,8 @@ namespace fcf{
     template <typename TDestination, typename TSource, int UnstaticCounter, bool FrontDirect = true, bool Enable = true, bool BackEnable = true>
     struct ConverterRegistrar {
       ConverterRegistrar() {
-        enum { DestinationIsGroup = ConverterGroupItemRegistrarMarkerEnd<TDestination, UnstaticCounter>::value ? 1 : 0 };
-        enum { SourceIsGroup = ConverterGroupItemRegistrarMarkerEnd<TSource, UnstaticCounter>::value ? 1 : 0};
+        enum { DestinationIsGroup = ConverterGroupItemRegistrarMarkerEnd<TDestination, UnstaticCounter>::value != 0 ? 1 : 0 };
+        enum { SourceIsGroup = ConverterGroupItemRegistrarMarkerEnd<TSource, UnstaticCounter>::value != 0 ? 1 : 0};
         ConverterRegistrarTreeSelector<TDestination, TSource, UnstaticCounter, FrontDirect, BackEnable, DestinationIsGroup, SourceIsGroup>();
       }
     };

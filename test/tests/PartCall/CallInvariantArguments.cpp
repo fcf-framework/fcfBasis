@@ -70,7 +70,7 @@ namespace FcfTest {
         std::vector<int> v = {1,2,3,4};
         fcf::NTest::Duration duration(iterations);
         duration.begin();
-        for(size_t i = 0; i < duration.options().iterations; ++i) {
+        for(long long i = 0; i < duration.options().iterations; ++i) {
           fcf::fill(v, 999);
         }
         duration.end();
@@ -106,7 +106,7 @@ namespace FcfTest {
 
         fcf::NTest::Duration duration(iterations);
         duration.begin();
-          for(size_t i = 0; i < duration.options().iterations; ++i) {
+          for(long long i = 0; i < duration.options().iterations; ++i) {
             fcf::fill(variant, 999.1);
           }
         duration.end();
@@ -124,7 +124,7 @@ namespace FcfTest {
         std::vector<fcf::Variant> vector = {(int)1,2,3,4};
         fcf::NTest::Duration duration(iterations);
         duration.begin();
-          for(size_t i = 0; i < duration.options().iterations; ++i) {
+          for(long long i = 0; i < duration.options().iterations; ++i) {
             fcf::call("fill",vector, (int)999);
             FCF_TEST(vector[0] == 999, vector[0]);
             FCF_TEST(vector[1] == 999, vector[1]);
@@ -138,7 +138,7 @@ namespace FcfTest {
         std::vector<fcf::Variant> vector = {(int)1,2,3,4};
         fcf::NTest::Duration duration(iterations);
         duration.begin();
-          for(size_t i = 0; i < duration.options().iterations; ++i) {
+          for(long long i = 0; i < duration.options().iterations; ++i) {
             fcf::fill(vector, (int)999);
             FCF_TEST(vector[0] == 999, vector[0]);
             FCF_TEST(vector[1] == 999, vector[1]);
@@ -152,7 +152,7 @@ namespace FcfTest {
         std::vector<fcf::Variant> vector = {(int)1,2,3,4};
         fcf::NTest::Duration duration(iterations);
         duration.begin();
-          for(size_t i = 0; i < duration.options().iterations; ++i) {
+          for(long long i = 0; i < duration.options().iterations; ++i) {
             fcf::fill(vector, (int)999);
             FCF_TEST(vector[0] == 999, vector[0]);
             FCF_TEST(vector[1] == 999, vector[1]);
@@ -166,7 +166,7 @@ namespace FcfTest {
         std::vector<fcf::Variant> vector = {(int)1,2,3,4};
         fcf::NTest::Duration duration(iterations);
         duration.begin();
-          for(size_t i = 0; i < duration.options().iterations; ++i) {
+          for(long long i = 0; i < duration.options().iterations; ++i) {
             fcf::fill(vector, (int)999);
             FCF_TEST(vector[0] == 999, vector[0]);
             FCF_TEST(vector[1] == 999, vector[1]);
@@ -180,7 +180,7 @@ namespace FcfTest {
         std::vector<fcf::Variant> vector = {(int)1,2,3,4};
         fcf::NTest::Duration duration(iterations);
         duration.begin();
-          for(size_t i = 0; i < duration.options().iterations; ++i) {
+          for(long long i = 0; i < duration.options().iterations; ++i) {
             fcf::fill(vector, (int)999);
             FCF_TEST(vector[0] == 999, vector[0]);
             FCF_TEST(vector[1] == 999, vector[1]);
@@ -204,7 +204,7 @@ namespace FcfTest {
         std::vector<fcf::Variant> vector = {(int)1,2,3,4};
         fcf::NTest::Duration duration(iterations);
         duration.begin();
-          for(size_t i = 0; i < duration.options().iterations; ++i) {
+          for(long long i = 0; i < duration.options().iterations; ++i) {
             fcf::call("fill",vector, 999.1);
           }
         duration.end();

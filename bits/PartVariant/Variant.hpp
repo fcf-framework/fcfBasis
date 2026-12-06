@@ -164,32 +164,34 @@ namespace fcf{
 
   template <size_t innerBufferSize>
   template <typename Ty>
-  VariantBasic<innerBufferSize>::VariantBasic(Type<Ty, Nop> a_type){
+  VariantBasic<innerBufferSize>::VariantBasic(Type<Ty, Nop> a_type)
+  : _typeInfo(0)
+  , _ptr(0) {
     _ptr = a_type.typeInfo()->initializer->create(_size(a_type.typeInfo()) <= innerBufferSize ? (void*)&_mem[0] : (void*)0);
     _typeInfo = a_type.typeInfo();
   }
 
   template <size_t innerBufferSize>
-  VariantBasic<innerBufferSize>::VariantBasic(DynamicType a_dynamicType){
+  VariantBasic<innerBufferSize>::VariantBasic(DynamicType a_dynamicType)
+  : _typeInfo(0)
+  , _ptr(0) {
     const TypeIndex index = a_dynamicType.index();
     if (!index){
-      _typeInfo = 0;
-      _ptr = 0;
       return;
     }
-    size_t dataSize = _size(a_dynamicType.getTypeInfo());
+    const size_t dataSize = _size(a_dynamicType.getTypeInfo());
     _ptr = a_dynamicType.getTypeInfo()->initializer->create( dataSize <= innerBufferSize ? &_mem[0] : 0 );
     _typeInfo = a_dynamicType.getTypeInfo();
   }
 
   template <size_t innerBufferSize>
-  VariantBasic<innerBufferSize>::VariantBasic(const TypeInfo* a_typeInfo) {
+  VariantBasic<innerBufferSize>::VariantBasic(const TypeInfo* a_typeInfo)
+  : _typeInfo(0)
+  , _ptr(0) {
     if (!a_typeInfo) {
-      _typeInfo = 0;
-      _ptr = 0;
       return;
     }
-    size_t dataSize = _size(a_typeInfo);
+    const size_t dataSize = _size(a_typeInfo);
     _ptr = a_typeInfo->initializer->create(dataSize <= innerBufferSize ? &_mem[0] : 0);
     _typeInfo = a_typeInfo;
   }

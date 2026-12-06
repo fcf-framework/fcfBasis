@@ -22,8 +22,7 @@ namespace fcf {
   template <typename TDestination, typename TSource, typename TSpecifier>
   class Converter<CL_ALL_LOW, TDestination, TSource, TSpecifier>{
     public:
-      void operator()(TDestination& a_destination, const TSource& a_source, ConvertOptions& a_convertOptions, Error& a_error){
-        (void)a_convertOptions;
+      void operator()(TDestination& a_destination, const TSource& a_source, ConvertOptions&, Error&){
         a_destination = (TDestination)a_source;
       }
   };
@@ -31,8 +30,7 @@ namespace fcf {
   template <typename TSource>
   class Converter<CL_DIRECT_DESTINATION_LOW, std::string, TSource>{
     public:
-      void operator()(std::string& a_destination, const TSource& a_source, ConvertOptions& a_convertOptions, Error& a_error){
-        (void)a_convertOptions;
+      void operator()(std::string& a_destination, const TSource& a_source, ConvertOptions&, Error&){
         a_destination = std::to_string(a_source);
       }
   };
@@ -40,8 +38,7 @@ namespace fcf {
   template <typename TDestination>
   class Converter<CL_DIRECT_SOURCE_LOW, TDestination, std::string>{
     public:
-      void operator()(TDestination& a_destination, const std::string& a_source, ConvertOptions& a_convertOptions, Error& a_error){
-        (void)a_convertOptions;
+      void operator()(TDestination& a_destination, const std::string& a_source, ConvertOptions&, Error& a_error){
         std::istringstream iss(a_source);
         char c = 0;
         TDestination result;
@@ -58,8 +55,7 @@ namespace fcf {
   template <>
   class Converter<CL_DIRECT_LOW, short, std::string>{
     public:
-      void operator()(short& a_destination, const std::string& a_source, ConvertOptions& a_convertOptions, Error& a_error){
-        (void)a_convertOptions;
+      void operator()(short& a_destination, const std::string& a_source, ConvertOptions&, Error& a_error){
         int value;
         try {
             value = std::stoi(a_source);
@@ -236,8 +232,7 @@ namespace fcf {
   template <>
   class Converter<CL_DIRECT_LOW, std::string, bool>{
     public:
-      void operator()(std::string& a_destination, const bool& a_source, ConvertOptions& a_convertOptions, Error& a_error){
-        (void)a_convertOptions;
+      void operator()(std::string& a_destination, const bool& a_source, ConvertOptions&, Error&){
         a_destination = a_source ? "true" : "false";
       }
   };
@@ -245,8 +240,7 @@ namespace fcf {
   template <>
   class Converter<CL_DIRECT_LOW, std::string, std::string>{
     public:
-      void operator()(std::string& a_destination, const std::string& a_source, ConvertOptions& a_convertOptions, Error& a_error){
-        (void)a_convertOptions;
+      void operator()(std::string& a_destination, const std::string& a_source, ConvertOptions&, Error&){
         a_destination = a_source;
       }
   };
@@ -263,8 +257,7 @@ namespace fcf {
   template <>
   class Converter<CL_DIRECT_LOW, std::string, const char*>{
     public:
-      void operator()(std::string& a_destination, const char* a_source, ConvertOptions& a_convertOptions, Error& a_error){
-        (void)a_convertOptions;
+      void operator()(std::string& a_destination, const char* a_source, ConvertOptions&, Error&){
         a_destination = a_source;
       }
   };
@@ -272,8 +265,7 @@ namespace fcf {
   template <>
   class Converter<CL_DIRECT_LOW, std::string, char*>{
     public:
-      void operator()(std::string& a_destination, char* a_source, ConvertOptions& a_convertOptions, Error& a_error){
-        (void)a_convertOptions;
+      void operator()(std::string& a_destination, char* a_source, ConvertOptions&, Error&){
         a_destination = a_source;
       }
   };
@@ -281,8 +273,7 @@ namespace fcf {
   template <>
   class Converter<CL_DIRECT_LOW, std::string, BaseFunctionSignature>{
     public:
-      void operator()(std::string& a_destination, const BaseFunctionSignature& a_source, ConvertOptions& a_convertOptions, Error& a_error){
-        (void)a_convertOptions;
+      void operator()(std::string& a_destination, const BaseFunctionSignature& a_source, ConvertOptions&, Error&){
         a_destination.clear();
         a_destination += getTypeInfo(a_source.rcode)->name;
         a_destination += " (";
@@ -338,8 +329,7 @@ namespace fcf {
   template <typename TSource>
   class Converter<CL_DIRECT_DESTINATION_LOW, Variant, TSource>{
     public:
-      void operator()(Variant& a_destination, const TSource& a_source, ConvertOptions& a_convertOptions, Error& a_error){
-        (void)a_convertOptions;
+      void operator()(Variant& a_destination, const TSource& a_source, ConvertOptions&, Error&){
         a_destination = a_source;
       }
   };
@@ -347,8 +337,7 @@ namespace fcf {
   template <typename TDestination>
   class Converter<CL_DIRECT_SOURCE_LOW, TDestination, Variant>{
     public:
-      void operator()(TDestination& a_destination, const Variant& a_source, ConvertOptions& a_convertOptions, Error& a_error){
-        (void)a_convertOptions;
+      void operator()(TDestination& a_destination, const Variant& a_source, ConvertOptions&, Error&){
         a_destination = a_source.cast<TDestination>();
       }
   };

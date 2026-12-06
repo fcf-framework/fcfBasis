@@ -1020,7 +1020,7 @@ namespace fcf {
        * @param a_typeInfo Pointer to TypeInfo.
        * @return The size in bytes.
        */
-      inline size_t _size(const TypeInfo* a_typeInfo) const{
+      static inline size_t _size(const TypeInfo* a_typeInfo){
         return !a_typeInfo || TypeIndexConverter<>::isReference(a_typeInfo->index) ? sizeof(void*) : a_typeInfo->size;
       }
 

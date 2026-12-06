@@ -74,7 +74,7 @@ FCF_TEST_DECLARE("fcfBasis", "Convert", "converter group"){
     fcf::ConvertOptions co;
     fcf::Error error(true);
     convFunc(&dstValue, &srcValue, co, error);
-    FCF_TEST(dstValue == srcValue.value, dstValue, srcValue.value);
+    FCF_TEST((int)dstValue == srcValue.value, dstValue, srcValue.value);
   }
   {
     fcf::Error error;
@@ -106,7 +106,7 @@ FCF_TEST_DECLARE("fcfBasis", "Convert", "converter group"){
     fcf::ConvertOptions co;
     fcf::Error error(true);
     convFunc(&dstValue, &srcValue, co, error);
-    FCF_TEST(dstValue.value == srcValue, dstValue.value, srcValue);
+    FCF_TEST(dstValue.value == (int)srcValue, dstValue.value, srcValue);
   }
   {
     fcf::Error error;

@@ -36,10 +36,12 @@ namespace fcf {
           a_destination.id = std::stoi(a_source.substr(0, delimiterPos));
           a_destination.username = a_source.substr(delimiterPos + 1);
         } catch (...) {
-          throw fcf::ConvertFormatException(__FILE__, __LINE__, a_source, "UserProfile");
+          a_error.raise<fcf::ConvertFormatException>(__FILE__, __LINE__, a_source, "UserProfile");
+          return;
         }
       } else {
-        throw fcf::ConvertFormatException(__FILE__, __LINE__, a_source, "UserProfile");
+        a_error.raise<fcf::ConvertFormatException>(__FILE__, __LINE__, a_source, "UserProfile");
+        return;
       }
     }
   };

@@ -35,7 +35,7 @@ namespace fcf {
       typedef typename std::decay<typename std::decay<Ty>::type>::type simple_type;
       ::fcf::NDetails::SpecifierRegistrarCaller<Type, __COUNTER__, simple_type> specifiersRegistrar;
       typedef typename MetaTypeClearType<Ty>::Type raw_type;
-      TypeGroupInitializer<TypeId<Ty>().isTemplate, raw_type> groupInitializer;
+      TypeGroupInitializer<TypeId<Ty>().isTemplate, raw_type>();
     }
   }
 

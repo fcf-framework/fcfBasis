@@ -31,7 +31,7 @@ namespace FcfTest {
 
         fcf::NTest::Duration duration(iterationCount);
         duration.begin();
-        for(size_t i = 0; i < duration.options().iterations; ++i) {
+        for(long long i = 0; i < duration.options().iterations; ++i) {
           fcf::call(&dc, &arr[0], &arr[10], v);
         }
         duration.end();
@@ -43,7 +43,7 @@ namespace FcfTest {
         std::vector<int> v = {1,2,3,4};
         fcf::NTest::Duration duration(iterationCount);
         duration.begin();
-        for(size_t i = 0; i < duration.options().iterations; ++i) {
+        for(long long i = 0; i < duration.options().iterations; ++i) {
           fcf::fill(v, 999.1);
         }
         duration.end();
