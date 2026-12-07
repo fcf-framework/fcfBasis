@@ -13,6 +13,7 @@ namespace fcf {
    *
    * @tparam TResult The target type.
    * @tparam TSource The source type.
+   * @tparam TFormat The conversion format used for selecting the converter (DefaultConvertFormat by default).
    * @param a_source The source value.
    * @param a_error Error handler to capture conversion issues.
    * @return The converted value of type TResult.
@@ -40,6 +41,7 @@ namespace fcf {
    *
    * @tparam TResult The target type.
    * @tparam TSource The source type.
+   * @tparam TFormat The conversion format used for selecting the converter (DefaultConvertFormat by default).
    * @param a_source The source value.
    * @param a_options Configuration options for the conversion.
    * @param a_error Error handler to capture conversion issues.
@@ -67,6 +69,7 @@ namespace fcf {
    *
    * @tparam TDest The target type.
    * @tparam TSource The source type.
+   * @tparam TFormat The conversion format used for selecting the converter (DefaultConvertFormat by default).
    * @param a_dst The destination object to be updated.
    * @param a_source The source value.
    * @param a_options Configuration options for the conversion.
@@ -92,6 +95,7 @@ namespace fcf {
    *
    * @tparam TDest The target type.
    * @tparam TSource The source type.
+   * @tparam TFormat The conversion format used for selecting the converter (DefaultConvertFormat by default).
    * @param a_dst The destination object to be updated.
    * @param a_source The source value.
    * @param a_error Error handler to capture conversion issues.
