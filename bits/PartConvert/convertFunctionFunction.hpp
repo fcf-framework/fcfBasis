@@ -15,8 +15,23 @@ namespace fcf {
    *
    * @param a_destinationTypeIndex The TypeIndex of the destination type.
    * @param a_sourceTypeIndex The TypeIndex of the source type.
+   * @param a_convertFormatIndex The index of the conversion format used to select the converter.
+   *                             The format index can be obtained in two ways:
+   *                               - by calling the static method fcf::ConvertFormatBasic<TFormat>::index();
+   *                               - by passing an instance of the format class directly, since
+   *                                 fcf::ConvertFormatBasic<TFormat> defines a conversion operator to FormatIndex
+   *                                 (inline operator FormatIndex() const), which returns index().
+   *                             Example:
+   *                               @code
+   *                                 ConvertFunction conv = convertFunction(dstTypeIndex, srcTypeIndex, MyConvertFormat::index(), error);
+   *                                 // or implicitly through the conversion operator
+   *                                 ConvertFunction conv = convertFunction(dstTypeIndex, srcTypeIndex, MyConvertFormat(), error);
+   *                               @endcode
+   *                             For conversions with the default format use fcf::DefaultConvertFormat::index().
    * @param a_error Error handler to capture errors if no conversion is found.
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
+   * @note Overloads of this function that do not contain the a_convertFormatIndex parameter
+   *       implicitly use fcf::DefaultConvertFormat::index() as the conversion format index.
    */
   FCF_BASIS_API ConvertFunction convertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, size_t a_convertFormatIndex, Error& a_error);
 
@@ -74,8 +89,13 @@ namespace fcf {
    *
    * @tparam TDestination The target type.
    * @param a_sourceTypeIndex The TypeIndex of the source data.
+   * @param a_convertFormatIndex The index of the conversion format used to select the converter.
+   *                             It is obtained via fcf::ConvertFormatBasic<TFormat>::index() or implicitly
+   *                             from an instance of the format class (conversion operator to FormatIndex).
+   *                             See the description of convertFunction for details.
    * @param a_error Error handler to capture errors if no conversion is found.
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
+   * @note Overloads without this parameter implicitly use fcf::DefaultConvertFormat::index().
    */
   template <typename TDestination>
   ConvertFunction convertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, size_t a_convertFormatIndex, Error& a_error){
@@ -128,8 +148,13 @@ namespace fcf {
    *
    * @tparam TSource The source type.
    * @param a_destinationTypeIndex The TypeIndex of the destination data.
+   * @param a_convertFormatIndex The index of the conversion format used to select the converter.
+   *                             It is obtained via fcf::ConvertFormatBasic<TFormat>::index() or implicitly
+   *                             from an instance of the format class (conversion operator to FormatIndex).
+   *                             See the description of convertFunction for details.
    * @param a_error Error handler to capture errors if no conversion is found.
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
+   * @note Overloads without this parameter implicitly use fcf::DefaultConvertFormat::index().
    */
   template <typename TSource>
   ConvertFunction convertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, size_t a_convertFormatIndex, Error& a_error){
