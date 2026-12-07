@@ -5,45 +5,45 @@
 #include "../ConvertFormat.hpp"
 
 namespace fcf {
-  struct  DefaultCrossConvert {
+  struct  BuiltinConverterGroup {
   };
 
-  struct  IntPointerCrossConvert {
+  struct  IntegerPointerConverterGroup {
   };
 
-  struct  BoolCrossConvert {
+  struct  BoolStringConverterGroup {
   };
 } // fcf namespace
 
 FCF_TYPE_REGISTRATION(fcf::DefaultConvertFormat, "fcf::DefaultConvertFormat", 0);
 
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, char);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, const char*, true, false);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, char*, true, false);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, unsigned char);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, short);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, unsigned short);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, int);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, unsigned int);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, long long);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, unsigned long long);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, long int);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, unsigned long int);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, float);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, double);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, long double);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, std::string);
-FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, fcf::Variant);
-FCF_CONVERTER_REGISTRATION(DefaultCrossConvert, DefaultCrossConvert);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, char);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, const char*, true, false);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, char*, true, false);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, unsigned char);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, short);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, unsigned short);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, int);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, unsigned int);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, long long);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, unsigned long long);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, long int);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, unsigned long int);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, float);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, double);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, long double);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, std::string);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BuiltinConverterGroup, fcf::Variant);
+FCF_CONVERTER_REGISTRATION(BuiltinConverterGroup, BuiltinConverterGroup);
 
-FCF_CONVERTER_GROUP_APPEND_TYPE(IntPointerCrossConvert, int*);
-FCF_CONVERTER_GROUP_APPEND_TYPE(IntPointerCrossConvert, unsigned int*);
-FCF_CONVERTER_REGISTRATION(IntPointerCrossConvert, IntPointerCrossConvert);
+FCF_CONVERTER_GROUP_APPEND_TYPE(IntegerPointerConverterGroup, int*);
+FCF_CONVERTER_GROUP_APPEND_TYPE(IntegerPointerConverterGroup, unsigned int*);
+FCF_CONVERTER_REGISTRATION(IntegerPointerConverterGroup, IntegerPointerConverterGroup);
 
 
-FCF_CONVERTER_GROUP_APPEND_TYPE(BoolCrossConvert, bool);
-FCF_CONVERTER_GROUP_APPEND_TYPE(BoolCrossConvert, std::string);
-FCF_CONVERTER_REGISTRATION(BoolCrossConvert, BoolCrossConvert);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BoolStringConverterGroup, bool);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BoolStringConverterGroup, std::string);
+FCF_CONVERTER_REGISTRATION(BoolStringConverterGroup, BoolStringConverterGroup);
 
 
 
