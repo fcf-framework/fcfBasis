@@ -35,7 +35,7 @@ namespace fcf {
 
   } // NDetails namespace
 
-  template <typename TDestination, typename TSource, typename TFormat = DefaultConvertMode>
+  template <typename TDestination, typename TSource, typename TFormat = DefaultConvertFormat>
   struct ConvertSelector {
     inline void operator()(TDestination& a_destination, const TSource& a_source, ConvertOptions& a_convertOptions, Error& a_error){
       return NDetails::ConverSelectorMode<CL_DIRECT, TDestination, TSource, TFormat>()(a_destination, a_source, a_convertOptions, a_error);
@@ -47,7 +47,6 @@ namespace fcf {
 
 } // fcf namespace
 
-#include "Converter.hpp"
 
 namespace fcf {
   namespace NDetails {

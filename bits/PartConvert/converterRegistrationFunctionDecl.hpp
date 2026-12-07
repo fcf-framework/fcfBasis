@@ -3,7 +3,7 @@
 
 namespace fcf{
 
-  template <typename TDestination, typename TSource>
+  template <typename TDestination, typename TSource, typename TFormat>
   inline void converterRegistration();
 
 } // fcf namespace

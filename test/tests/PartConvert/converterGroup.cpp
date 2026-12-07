@@ -59,7 +59,7 @@ FCF_CONVERTER_REGISTRATION_FORCE(ConverterGroupTestIStructToMode, ConverterGroup
 
 FCF_TEST_DECLARE("fcfBasis", "Convert", "converter group"){
   {
-    fcf::ConvertFunction convFunc = fcf::convertFunctionByDestinationIndex<ConverterGroupTestIStructFromMode>(fcf::Type<int>().index());
+    fcf::ConvertFunction convFunc = fcf::convertFunctionByDestinationIndex<ConverterGroupTestIStructFromMode>(fcf::Type<int>().index(), fcf::DefaultConvertFormat().index());
     int dstValue = 0;
     ConverterGroupTestIStructFromMode srcValue{999};
     fcf::ConvertOptions co;

@@ -3,6 +3,8 @@
 
 #include "ConvertOptions.hpp"
 #include "ConvertSelector.hpp"
+#include "ConvertFormat.hpp"
+
 
 namespace fcf {
 
@@ -15,20 +17,20 @@ namespace fcf {
    * @param a_error Error handler to capture conversion issues.
    * @return The converted value of type TResult.
    */
-  template <typename TResult, typename TSource>
+  template <typename TResult, typename TSource, typename TFormat = DefaultConvertFormat>
   TResult convert(const TSource& a_source, Error& a_error) {
     TResult result;
     ConvertOptions co;
-    ConvertSelector<TResult, TSource>()(result, a_source, co, a_error);
+    ConvertSelector<TResult, TSource, TFormat>()(result, a_source, co, a_error);
     return result;
   }
 
   /**
    * @brief Overload of convert that returns a new value with rvalue error.
    */
-  template <typename TResult, typename TSource>
+  template <typename TResult, typename TSource, typename TFormat = DefaultConvertFormat>
   inline TResult convert(const TSource& a_source, Error&& a_error = Error{true}) {
-    return convert<TResult>(a_source, a_error);
+    return convert<TResult, TSource, TFormat>(a_source, a_error);
   }
 
 
@@ -43,19 +45,19 @@ namespace fcf {
    * @param a_error Error handler to capture conversion issues.
    * @return The converted value of type TResult.
    */
-  template <typename TResult, typename TSource>
+  template <typename TResult, typename TSource, typename TFormat = DefaultConvertFormat>
   TResult convert(const TSource& a_source, ConvertOptions& a_options, Error& a_error) {
     TResult result;
-    ConvertSelector<TResult, TSource>()(result, a_source, a_options, a_error);
+    ConvertSelector<TResult, TSource, TFormat>()(result, a_source, a_options, a_error);
     return result;
   }
 
   /**
    * @brief Overload of convert that returns a new value with options and rvalue error.
    */
-  template <typename TResult, typename TSource>
+  template <typename TResult, typename TSource, typename TFormat = DefaultConvertFormat>
   inline TResult convert(const TSource& a_source, ConvertOptions& a_options, Error&& a_error = Error{true}) {
-    return convert<TResult>(a_source, a_options, a_error);
+    return convert<TResult, TSource, TFormat>(a_source, a_options, a_error);
   }
 
 
@@ -70,17 +72,17 @@ namespace fcf {
    * @param a_options Configuration options for the conversion.
    * @param a_error Error handler to capture conversion issues.
    */
-  template <typename TDest, typename TSource>
+  template <typename TDest, typename TSource, typename TFormat = DefaultConvertFormat>
   void convert(TDest& a_dst, const TSource& a_source, ConvertOptions& a_options, Error& a_error) {
-    ConvertSelector<TDest, TSource>()(a_dst, a_source, a_options, a_error);
+    ConvertSelector<TDest, TSource, TFormat>()(a_dst, a_source, a_options, a_error);
   }
 
   /**
    * @brief Overload of convert into existing destination with rvalue error.
    */
-  template <typename TDest, typename TSource>
+  template <typename TDest, typename TSource, typename TFormat = DefaultConvertFormat>
   inline void convert(TDest& a_dst, const TSource& a_source, ConvertOptions& a_options, Error&& a_error = Error{true}) {
-    convert(a_dst, a_source, a_options, a_error);
+    convert<TDest, TSource, TFormat>(a_dst, a_source, a_options, a_error);
   }
 
 
@@ -94,18 +96,18 @@ namespace fcf {
    * @param a_source The source value.
    * @param a_error Error handler to capture conversion issues.
    */
-  template <typename TDest, typename TSource>
+  template <typename TDest, typename TSource, typename TFormat = DefaultConvertFormat>
   void convert(TDest& a_dst, const TSource& a_source, Error& a_error) {
     ConvertOptions co;
-    ConvertSelector<TDest, TSource>()(a_dst, a_source, co, a_error);
+    ConvertSelector<TDest, TSource, TFormat>()(a_dst, a_source, co, a_error);
   }
 
   /**
    * @brief Overload of convert into existing destination with default options and rvalue error.
    */
-  template <typename TDest, typename TSource>
+  template <typename TDest, typename TSource, typename TFormat = DefaultConvertFormat>
   inline void convert(TDest& a_dst, const TSource& a_source, Error&& a_error = Error{true}) {
-    return convert(a_dst, a_source, a_error);
+    return convert<TDest, TSource, TFormat>(a_dst, a_source, a_error);
   }
 
 } // fcf namespace

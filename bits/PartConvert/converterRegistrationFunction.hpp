@@ -8,12 +8,18 @@
 namespace fcf{
 
   FCF_ATTRIBUTE_MINIMIZE_BEGIN
-  template <typename TDestination, typename TSource>
+  template <typename TDestination, typename TSource, typename TFormat>
   inline void FCF_ATTRIBUTE_MINIMIZE converterRegistration() {
     TypeInfo* srcti = Type<TSource>()._info;
     TypeInfo* dstti = Type<TDestination>()._info;
-    srcti->converters[dstti->index] = (ConvertFunction)NDetails::convertWrapper<TDestination, TSource>;
-    dstti->backConverters[srcti->index] = (ConvertFunction)NDetails::convertWrapper<TDestination, TSource>;
+    if (TFormat::index() >= srcti->converters.size()) {
+      srcti->converters.resize(TFormat::index()+1);
+    }
+    if (TFormat::index() >= dstti->backConverters.size()) {
+      dstti->backConverters.resize(TFormat::index()+1);
+    }
+    srcti->converters[TFormat()][dstti->index] = (ConvertFunction)NDetails::convertWrapper<TDestination, TSource>;
+    dstti->backConverters[TFormat()][srcti->index] = (ConvertFunction)NDetails::convertWrapper<TDestination, TSource>;
   }
   FCF_ATTRIBUTE_MINIMIZE_END
 

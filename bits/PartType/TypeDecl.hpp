@@ -49,7 +49,7 @@ namespace fcf{
       template <typename, typename, typename, typename>
       friend struct NDetails::SpecifierRegistrarIfTypeDeclaredImpl;
 
-      template <typename TDestination, typename TSource>
+      template <typename TDestination, typename TSource, typename TFormat>
       friend void converterRegistration();
 
       /** @brief The underlying type owned by this Type descriptor. */

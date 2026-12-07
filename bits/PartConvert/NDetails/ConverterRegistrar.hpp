@@ -44,30 +44,30 @@ namespace fcf{
 
 
 
-    template <typename TGroup, typename TType, unsigned int UnstaticCounter, bool FrontDirect, int GroupItemIndex, bool GroupItemIndexExists>
+    template <typename TGroup, typename TType, unsigned int UnstaticCounter, typename TFormat, bool FrontDirect, int GroupItemIndex, bool GroupItemIndexExists>
     struct ConverterRegistrarHandler {
       ConverterRegistrarHandler();
     };
 
-    template <typename TGroup, typename TType, unsigned int UnstaticCounter, bool FrontDirect, int GroupItemIndex>
-    struct ConverterRegistrarHandler<TGroup, TType, UnstaticCounter, FrontDirect, GroupItemIndex, false> {
+    template <typename TGroup, typename TType, unsigned int UnstaticCounter, typename TFormat, bool FrontDirect, int GroupItemIndex>
+    struct ConverterRegistrarHandler<TGroup, TType, UnstaticCounter, TFormat, FrontDirect, GroupItemIndex, false> {
     };
 
 
 
 
 
-    template <typename TDestination, typename TSource, bool FrontDirect>
+    template <typename TDestination, typename TSource, typename TFormat, bool FrontDirect>
     struct ConverterRegistrarSimpleHandler {
       ConverterRegistrarSimpleHandler(){
-        converterRegistration<TDestination, TSource>();
+        converterRegistration<TDestination, TSource, TFormat>();
       };
     };
 
-    template <typename TDestination, typename TSource>
-    struct ConverterRegistrarSimpleHandler<TDestination, TSource, false> {
+    template <typename TDestination, typename TSource, typename TFormat>
+    struct ConverterRegistrarSimpleHandler<TDestination, TSource, TFormat, false> {
       ConverterRegistrarSimpleHandler(){
-        converterRegistration<TSource, TDestination>();
+        converterRegistration<TSource, TDestination, TFormat>();
       };
     };
 
@@ -75,38 +75,36 @@ namespace fcf{
 
 
 
-    template <typename TDestination, typename TSource, int UnstaticCounter, bool FrontDirect, bool BackEnable, bool TDestinationIsGroup, bool TSourceIsGroup>
+    template <typename TDestination, typename TSource, int UnstaticCounter, typename TFormat, bool FrontDirect, bool BackEnable, bool TDestinationIsGroup, bool TSourceIsGroup>
     struct ConverterRegistrarTreeSelector {
       ConverterRegistrarTreeSelector(){
-        ConverterRegistrarSimpleHandler<TDestination, TSource, FrontDirect>();
+        ConverterRegistrarSimpleHandler<TDestination, TSource, TFormat, FrontDirect>();
       };
     };
 
-    template <typename TDestination, typename TSource, int UnstaticCounter, bool FrontDirect, bool BackEnable>
-    struct ConverterRegistrarTreeSelector<TDestination, TSource, UnstaticCounter, FrontDirect, BackEnable, true, false> {
+    template <typename TDestination, typename TSource, int UnstaticCounter, typename TFormat, bool FrontDirect, bool BackEnable>
+    struct ConverterRegistrarTreeSelector<TDestination, TSource, UnstaticCounter, TFormat, FrontDirect, BackEnable, true, false> {
       ConverterRegistrarTreeSelector(){
-        ConverterRegistrarHandler<TDestination, TSource, UnstaticCounter, FrontDirect, 0, ConverterGroupItemRegistrarMarkerExists<TDestination, UnstaticCounter, 0>::value>();
+        ConverterRegistrarHandler<TDestination, TSource, UnstaticCounter, TFormat, FrontDirect, 0, ConverterGroupItemRegistrarMarkerExists<TDestination, UnstaticCounter, 0>::value>();
       };
     };
 
-    template <typename TDestination, typename TSource, int UnstaticCounter, bool FrontDirect>
-    struct ConverterRegistrarTreeSelector<TDestination, TSource, UnstaticCounter, FrontDirect, true, false, true> {
+    template <typename TDestination, typename TSource, int UnstaticCounter, typename TFormat, bool FrontDirect>
+    struct ConverterRegistrarTreeSelector<TDestination, TSource, UnstaticCounter, TFormat, FrontDirect, true, false, true> {
       ConverterRegistrarTreeSelector(){
-        ConverterRegistrarHandler<TSource, TDestination, UnstaticCounter, !FrontDirect, 0, ConverterGroupItemRegistrarMarkerExists<TSource, UnstaticCounter, 0>::value>();
+        ConverterRegistrarHandler<TSource, TDestination, UnstaticCounter, TFormat, !FrontDirect, 0, ConverterGroupItemRegistrarMarkerExists<TSource, UnstaticCounter, 0>::value>();
       };
     };
 
-    template <typename TDestination, typename TSource, int UnstaticCounter, bool FrontDirect>
-    struct ConverterRegistrarTreeSelector<TDestination, TSource, UnstaticCounter, FrontDirect, false, false, true> {
+    template <typename TDestination, typename TSource, int UnstaticCounter, typename TFormat, bool FrontDirect>
+    struct ConverterRegistrarTreeSelector<TDestination, TSource, UnstaticCounter, TFormat, FrontDirect, false, false, true> {
+    };
+
+
+    template <typename TDestination, typename TSource, int UnstaticCounter, typename TFormat, bool FrontDirect, bool BackEnable>
+    struct ConverterRegistrarTreeSelector<TDestination, TSource, UnstaticCounter, TFormat, FrontDirect, BackEnable, true, true> {
       ConverterRegistrarTreeSelector(){
-      };
-    };
-
-
-    template <typename TDestination, typename TSource, int UnstaticCounter, bool FrontDirect, bool BackEnable>
-    struct ConverterRegistrarTreeSelector<TDestination, TSource, UnstaticCounter, FrontDirect, BackEnable, true, true> {
-      ConverterRegistrarTreeSelector(){
-        ConverterRegistrarHandler<TDestination, TSource, UnstaticCounter, FrontDirect, 0, ConverterGroupItemRegistrarMarkerExists<TDestination, UnstaticCounter, 0>::value>();
+        ConverterRegistrarHandler<TDestination, TSource, UnstaticCounter, TFormat, FrontDirect, 0, ConverterGroupItemRegistrarMarkerExists<TDestination, UnstaticCounter, 0>::value>();
       };
     };
 
@@ -114,17 +112,17 @@ namespace fcf{
 
 
 
-    template <typename TDestination, typename TSource, int UnstaticCounter, bool FrontDirect = true, bool Enable = true, bool BackEnable = true>
+    template <typename TDestination, typename TSource, int UnstaticCounter, typename TFormat, bool FrontDirect = true, bool Enable = true, bool BackEnable = true>
     struct ConverterRegistrar {
       ConverterRegistrar() {
         enum { DestinationIsGroup = ConverterGroupItemRegistrarMarkerEnd<TDestination, UnstaticCounter>::value != 0 ? 1 : 0 };
         enum { SourceIsGroup = ConverterGroupItemRegistrarMarkerEnd<TSource, UnstaticCounter>::value != 0 ? 1 : 0};
-        ConverterRegistrarTreeSelector<TDestination, TSource, UnstaticCounter, FrontDirect, BackEnable, DestinationIsGroup, SourceIsGroup>();
+        ConverterRegistrarTreeSelector<TDestination, TSource, UnstaticCounter, TFormat, FrontDirect, BackEnable, DestinationIsGroup, SourceIsGroup>();
       }
     };
 
-    template <typename TDestination, typename TSource, int UnstaticCounter, bool FrontDirect, bool BackEnable>
-    struct ConverterRegistrar<TDestination, TSource, UnstaticCounter, FrontDirect, false, BackEnable> {
+    template <typename TDestination, typename TSource, int UnstaticCounter, typename TFormat, bool FrontDirect, bool BackEnable>
+    struct ConverterRegistrar<TDestination, TSource, UnstaticCounter, TFormat, FrontDirect, false, BackEnable> {
       ConverterRegistrar() {
       }
     };
@@ -132,8 +130,8 @@ namespace fcf{
 
 
 
-    template <typename TGroup, typename TType, unsigned int UnstaticCounter, bool FrontDirect, int GroupItemIndex, bool GroupItemIndexExists>
-    ConverterRegistrarHandler<TGroup, TType, UnstaticCounter, FrontDirect, GroupItemIndex, GroupItemIndexExists>::ConverterRegistrarHandler() {
+    template <typename TGroup, typename TType, unsigned int UnstaticCounter, typename TFormat, bool FrontDirect, int GroupItemIndex, bool GroupItemIndexExists>
+    ConverterRegistrarHandler<TGroup, TType, UnstaticCounter, TFormat, FrontDirect, GroupItemIndex, GroupItemIndexExists>::ConverterRegistrarHandler() {
       typedef typename ConverterGroupItemRegistrarMarker<TGroup, GroupItemIndex>::type GroupItemType;
 
       enum { EnableFrontConvert = ConverterGroupItemRegistrarMarker<TGroup, GroupItemIndex>::ENABLE_FRONT_CONVERT };
@@ -141,25 +139,18 @@ namespace fcf{
       enum { Enable     = (FrontDirect && EnableFrontConvert)  || (!FrontDirect && EnableBackConvert)  };
       enum { BackEnable = (!FrontDirect && EnableFrontConvert) || (FrontDirect && EnableBackConvert)  };
 
-      ConverterRegistrar<GroupItemType, TType, UnstaticCounter, FrontDirect, BackEnable, Enable>();
+      ConverterRegistrar<GroupItemType, TType, UnstaticCounter, TFormat, FrontDirect, BackEnable, Enable>();
 
-      ConverterRegistrarHandler<TGroup, 
-                                TType, 
+      ConverterRegistrarHandler<TGroup,
+                                TType,
                                 UnstaticCounter,
+                                TFormat,
                                 FrontDirect,
-                                GroupItemIndex + 1, 
+                                GroupItemIndex + 1,
                                 ConverterGroupItemRegistrarMarkerExists<TGroup, UnstaticCounter, GroupItemIndex + 1>::value>();
     }
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
+
   } // NDetails
 } // fcf namespace
 

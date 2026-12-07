@@ -27,13 +27,13 @@ namespace fcf{
    */
   struct TypeInfo{
     /** @brief Map of destination type index to conversion function. */
-    typedef std::unordered_map<TypeIndex, ConvertFunction> ConvertersType;
+    typedef std::vector< std::unordered_map<TypeIndex, ConvertFunction> > ConvertersType;
 
     /** @brief Map of the mapping from the specifier type index to the specifier information. */
     typedef std::unordered_map<TypeIndex, SpecifierInfo> SpecifiersType;
 
     /** @brief Unique identifier for the type. */
-    TypeIndex                                                  index;
+    TypeIndex                                                     index;
     /** @brief Human-readable name of the type. */
     std::string                                                   name;
     /** @brief Flags belonging to the type variant. **/
@@ -45,11 +45,11 @@ namespace fcf{
     /** @brief Converters for converting TO this type. */
     ConvertersType                                                backConverters;
     /** @brief Registered specifiers (e.g., Less, Equal, Add) for this type. */
-    SpecifiersType                                             specifiers;
+    SpecifiersType                                                specifiers;
     /** @brief Container access specifier for fast access. */
     UniversalCall                                                 containerAccessUniversalCall;
     /** @brief Function pointer to resolve the type to its underlying data. */
-    ResolveSpecifier::CallType                                 resolveCall;
+    ResolveSpecifier::CallType                                    resolveCall;
     /** @brief filled for type Variant, stores the size of the inner buffer. */
     size_t                                                        variantInnerSize;
     /** @brief Factory used to create/destroy instances of this type. */

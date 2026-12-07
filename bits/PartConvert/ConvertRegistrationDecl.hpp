@@ -4,9 +4,6 @@
 namespace fcf{
 
   template <typename TDestination, typename TSource>
-  inline void converterRegistration();
-
-  template <typename TDestination, typename TSource>
   struct ConverterRegistration;
 
 } // fcf namespace

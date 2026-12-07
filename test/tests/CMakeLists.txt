@@ -31,6 +31,7 @@ add_executable("basis-test"
                            PartCall/CallZeroIterations.cpp
                            PartContainerAccess/ContainerAccess.cpp
                            PartContainerAccess/DynamicContainerAccess.cpp
+                           PartConvert/converter.cpp
                            PartConvert/converterGroup.cpp
                            PartConvert/converterNestedGroup.cpp
                            PartException/Exception.cpp

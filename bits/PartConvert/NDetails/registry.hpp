@@ -2,6 +2,7 @@
 #define _FCF_BASIS__BITS__PART_CONVERT__NDETAILS__REGISTRY_HPP___
 
 #include "../ConverterRegistration.hpp"
+#include "../ConvertFormat.hpp"
 
 namespace fcf {
   struct  DefaultCrossConvert {
@@ -14,6 +15,7 @@ namespace fcf {
   };
 } // fcf namespace
 
+FCF_TYPE_REGISTRATION(fcf::DefaultConvertFormat, "fcf::DefaultConvertFormat", 0);
 
 FCF_CONVERTER_GROUP(DefaultCrossConvert, char);
 FCF_CONVERTER_GROUP(DefaultCrossConvert, const char*, true, false);

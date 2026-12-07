@@ -9,6 +9,7 @@
 #include "EConverterLevel.hpp"
 #include "../PartType/Type.hpp"
 #include "../PartConvert/DefaultConvertMode.hpp"
+#include "../PartConvert/ConvertFormatDecl.hpp"
 #include "../../PartVariant.hpp"
 #include "../../bits/PartCall/FunctionSignature.hpp"
 #include "../PartException/exceptions.hpp"
@@ -16,11 +17,11 @@
 
 namespace fcf {
 
-  template <EConverterLevel Mode, typename TDestination, typename TSource, typename TSpecifier = DefaultConvertMode>
+  template <EConverterLevel Mode, typename TDestination, typename TSource, typename TFormat = DefaultConvertFormat>
   class Converter;
 
-  template <typename TDestination, typename TSource, typename TSpecifier>
-  class Converter<CL_ALL_LOW, TDestination, TSource, TSpecifier>{
+  template <typename TDestination, typename TSource, typename TFormat>
+  class Converter<CL_ALL_LOW, TDestination, TSource, TFormat>{
     public:
       void operator()(TDestination& a_destination, const TSource& a_source, ConvertOptions&, Error&){
         a_destination = (TDestination)a_source;

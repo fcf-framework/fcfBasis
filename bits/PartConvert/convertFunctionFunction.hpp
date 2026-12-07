@@ -18,7 +18,7 @@ namespace fcf {
    * @param a_error Error handler to capture errors if no conversion is found.
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
-  FCF_BASIS_API ConvertFunction convertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error);
+  FCF_BASIS_API ConvertFunction convertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, size_t a_convertFormatIndex, Error& a_error);
 
   /**
    * @brief Retrieves the conversion function for the given destination and source type indices (rvalue error).
@@ -28,21 +28,34 @@ namespace fcf {
    * @param a_error Rvalue reference to an error handler.
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
-  inline ConvertFunction convertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
-    return convertFunction(a_destinationTypeIndex, a_sourceTypeIndex, a_error);
+  inline ConvertFunction convertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, size_t a_convertFormatIndex, Error&& a_error = Error{true}) {
+    return convertFunction(a_destinationTypeIndex, a_sourceTypeIndex, a_convertFormatIndex, a_error);
   }
 
+  inline ConvertFunction convertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error) {
+    return convertFunction(a_destinationTypeIndex, a_sourceTypeIndex, DefaultConvertFormat(), a_error);
+  }
+
+  inline ConvertFunction convertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
+    return convertFunction(a_destinationTypeIndex, a_sourceTypeIndex, DefaultConvertFormat(), a_error);
+  }
+
+
   #ifdef FCF_BASIS_IMPLEMENTATION
-    ConvertFunction convertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, Error& a_error) {
+    ConvertFunction convertFunction(TypeIndex a_destinationTypeIndex, TypeIndex a_sourceTypeIndex, size_t a_convertFormatIndex, Error& a_error) {
       a_destinationTypeIndex = TypeIndexConverter<>::getDataIndex(a_destinationTypeIndex);
       a_sourceTypeIndex = TypeIndexConverter<>::getDataIndex(a_sourceTypeIndex);
       do {
         const TypeInfo* pti = fcf::getTypeStorage().get(a_sourceTypeIndex);
-        if (!pti)
+        if (!pti) {
           break;
+        }
         const ::fcf::TypeInfo::ConvertersType& converters = pti->converters; 
-        ::fcf::TypeInfo::ConvertersType::const_iterator convIt = converters.find(a_destinationTypeIndex);
-        if (convIt == converters.end() || !convIt->second) {
+        if (a_convertFormatIndex >= converters.size()){
+          break;
+        }
+        ::fcf::TypeInfo::ConvertersType::value_type::const_iterator convIt = converters[a_convertFormatIndex].find(a_destinationTypeIndex);
+        if (convIt == converters[a_convertFormatIndex].end() || !convIt->second) {
           break;
         }
         return (ConvertFunction)convIt->second;
@@ -65,18 +78,26 @@ namespace fcf {
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
   template <typename TDestination>
-  ConvertFunction convertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, Error& a_error){
+  ConvertFunction convertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, size_t a_convertFormatIndex, Error& a_error){
     a_sourceTypeIndex = TypeIndexConverter<>::getDataIndex(a_sourceTypeIndex);
     const ::fcf::TypeInfo::ConvertersType& converters = Type<TDestination>().backConverters(); 
-    ::fcf::TypeInfo::ConvertersType::const_iterator convIt = converters.find(a_sourceTypeIndex);
-    if (convIt == converters.end() || !convIt->second) {
-      const TypeInfo* destinationTypeInfo = Type<TDestination>().typeInfo();
-      const TypeInfo* sourceTypeInfo = getTypeInfo(a_sourceTypeIndex, 0);
-      const char*     sourceTypeName = sourceTypeInfo ? sourceTypeInfo->name.c_str() : "(Invalid type index)";
-      a_error.raise<ConversionNotFoundException>(__FILE__, __LINE__, destinationTypeInfo->name, sourceTypeName);
-      return (ConvertFunction)0;
-    }
-    return (ConvertFunction)convIt->second;
+
+    do {
+      if (a_convertFormatIndex >= converters.size()) {
+        break;
+      }
+      ::fcf::TypeInfo::ConvertersType::value_type::const_iterator convIt = converters[a_convertFormatIndex].find(a_sourceTypeIndex);
+      if (convIt == converters[a_convertFormatIndex].end() || !convIt->second) {
+        break;
+      }
+      return (ConvertFunction)convIt->second;
+    } while(false);
+
+    const TypeInfo* destinationTypeInfo = Type<TDestination>().typeInfo();
+    const TypeInfo* sourceTypeInfo = getTypeInfo(a_sourceTypeIndex, 0);
+    const char*     sourceTypeName = sourceTypeInfo ? sourceTypeInfo->name.c_str() : "(Invalid type index)";
+    a_error.raise<ConversionNotFoundException>(__FILE__, __LINE__, destinationTypeInfo->name, sourceTypeName);
+    return (ConvertFunction)0;
   }
 
   /**
@@ -88,10 +109,20 @@ namespace fcf {
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
   template <typename TDestination>
-  inline ConvertFunction convertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}){
-    return convertFunctionBySourceIndex<TDestination>(a_sourceTypeIndex, a_error);
+  inline ConvertFunction convertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, size_t a_convertFormatIndex, Error&& a_error = Error{true}){
+    return convertFunctionBySourceIndex<TDestination>(a_sourceTypeIndex, a_convertFormatIndex, a_error);
   }
 
+  template <typename TDestination>
+  inline ConvertFunction convertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, Error& a_error){
+    return convertFunctionBySourceIndex<TDestination>(a_sourceTypeIndex, DefaultConvertFormat(), a_error);
+  }
+
+  template <typename TDestination>
+  inline ConvertFunction convertFunctionBySourceIndex(TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}){
+    return convertFunctionBySourceIndex<TDestination>(a_sourceTypeIndex, DefaultConvertFormat(), a_error);
+  }
+ 
   /**
    * @brief Retrieves the conversion function for a specific source type using the destination's TypeIndex.
    *
@@ -101,18 +132,26 @@ namespace fcf {
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
   template <typename TSource>
-  ConvertFunction convertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, Error& a_error){
+  ConvertFunction convertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, size_t a_convertFormatIndex, Error& a_error){
     a_destinationTypeIndex = TypeIndexConverter<>::getDataIndex(a_destinationTypeIndex);
     const ::fcf::TypeInfo::ConvertersType& converters = Type<TSource>().converters(); 
-    ::fcf::TypeInfo::ConvertersType::const_iterator convIt = converters.find(a_destinationTypeIndex);
-    if (convIt == converters.end() || !convIt->second) {
-      const TypeInfo* destinationTypeInfo = getTypeInfo(a_destinationTypeIndex, 0);
-      const char*     destinationTypeName = destinationTypeInfo ? destinationTypeInfo->name.c_str() : "(Invalid type index)";
-      const TypeInfo* sourceTypeInfo = Type<TSource>().typeInfo();
-      a_error.raise<ConversionNotFoundException>(__FILE__, __LINE__, destinationTypeName, sourceTypeInfo->name);
-      return (ConvertFunction)0;
-    }
-    return (ConvertFunction)convIt->second;
+
+    do {
+      if (a_convertFormatIndex >= converters.size()) {
+        break;
+      }
+      ::fcf::TypeInfo::ConvertersType::value_type::const_iterator convIt = converters[a_convertFormatIndex].find(a_destinationTypeIndex);
+      if (convIt == converters[a_convertFormatIndex].end() || !convIt->second) {
+        break;
+      }
+      return (ConvertFunction)convIt->second;
+    } while(false);
+
+    const TypeInfo* destinationTypeInfo = getTypeInfo(a_destinationTypeIndex, 0);
+    const char*     destinationTypeName = destinationTypeInfo ? destinationTypeInfo->name.c_str() : "(Invalid type index)";
+    const TypeInfo* sourceTypeInfo = Type<TSource>().typeInfo();
+    a_error.raise<ConversionNotFoundException>(__FILE__, __LINE__, destinationTypeName, sourceTypeInfo->name);
+    return (ConvertFunction)0;
   }
 
   /**
@@ -124,10 +163,20 @@ namespace fcf {
    * @return ConvertFunction The function pointer for conversion, or 0 if not found.
    */
   template <typename TSource>
-  inline ConvertFunction convertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, Error&& a_error = Error{true}) {
-    return convertFunctionByDestinationIndex<TSource>(a_destinationTypeIndex, a_error);
+  inline ConvertFunction convertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, size_t a_convertFormatIndex, Error&& a_error = Error{true}) {
+    return convertFunctionByDestinationIndex<TSource>(a_destinationTypeIndex, a_convertFormatIndex, a_error);
   }
 
+  template <typename TSource>
+  inline ConvertFunction convertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, Error& a_error){
+    return convertFunctionByDestinationIndex<TSource>(a_destinationTypeIndex, DefaultConvertFormat(), a_error);
+  }
+
+  template <typename TSource>
+  inline ConvertFunction convertFunctionByDestinationIndex(TypeIndex a_destinationTypeIndex, Error&& a_error = Error{true}) {
+    return convertFunctionByDestinationIndex<TSource>(a_destinationTypeIndex, DefaultConvertFormat(), a_error);
+  }
+ 
 } // fcf namespace
 
 #endif // #ifndef _FCF_BASIS__BITS__PART_CONVERT__CONVERT_FUNCTION_FUNCTION_HPP___

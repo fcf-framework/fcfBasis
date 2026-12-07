@@ -520,11 +520,11 @@
  * @param am_destinationType Destination type.
  * @param am_sourceType Source type.
  */
-#define FCF_CONVERTER_REGISTRATION_FORCE(am_destinationType, am_sourceType) \
+#define FCF_CONVERTER_REGISTRATION_FORCE(am_destinationType, am_sourceType, ...) \
   namespace fcf { \
     namespace NDetails { \
       namespace {\
-        ::fcf::ConverterRegistration<am_destinationType, am_sourceType, __COUNTER__> _FCF_BASIS_VARNAME(_g_fcf_convert_registration, __COUNTER__);\
+        ::fcf::ConverterRegistration<am_destinationType, am_sourceType, __COUNTER__, ##__VA_ARGS__> _FCF_BASIS_VARNAME(_g_fcf_convert_registration, __COUNTER__);\
       }\
     }\
   }\
@@ -536,10 +536,10 @@
  * @param am_sourceType Source type.
  */
 #ifdef FCF_BASIS_IMPLEMENTATION
-  #define FCF_CONVERTER_REGISTRATION(am_destinationType, am_sourceType) \
-    FCF_CONVERTER_REGISTRATION_FORCE(am_destinationType, am_sourceType)
+  #define FCF_CONVERTER_REGISTRATION(am_destinationType, am_sourceType, ...) \
+    FCF_CONVERTER_REGISTRATION_FORCE(am_destinationType, am_sourceType, ##__VA_ARGS__)
 #else
-  #define FCF_CONVERTER_REGISTRATION(am_destinationType, am_sourceType)
+  #define FCF_CONVERTER_REGISTRATION(am_destinationType, am_sourceType, ...)
 #endif
 
 
