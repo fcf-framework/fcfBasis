@@ -5,9 +5,11 @@
 #include "../../bits/PartType/TypeIndex.hpp"
 namespace fcf{
 
+  typedef size_t FormatIndex;
+
   struct FCF_BASIS_API ConvertFormatBase {
     protected:
-      static size_t _append(TypeIndex a_typeFormatIndex);
+      static FormatIndex _append(TypeIndex a_typeFormatIndex);
     private:
       typedef std::map<TypeIndex, size_t> IndexMap;
       static IndexMap&   _indexes();
@@ -16,9 +18,9 @@ namespace fcf{
 
   template <typename TFormat>
   struct ConvertFormatBasic : public ConvertFormatBase {
-    static size_t index();
+    static FormatIndex index();
 
-    inline operator size_t() const{
+    inline operator FormatIndex() const{
       return index();
     }
   };

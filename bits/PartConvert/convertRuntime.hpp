@@ -22,7 +22,7 @@ namespace fcf {
    * @param a_error Error handler to capture conversion issues.
    */
   template <typename TDestination>
-  void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, size_t a_convertFormatIndex, Error& a_error) {
+  void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, FormatIndex a_convertFormatIndex, Error& a_error) {
     if (std::is_pointer<TDestination>::value && TypeIndexConverter<>::isPointer(a_sourceTypeIndex)) {
       *(int**)a_destinationData = *(int**)a_source;
       return;
@@ -38,7 +38,7 @@ namespace fcf {
    * @brief Overload of convertFromRuntime with rvalue error reference.
    */
   template <typename TDestination>
-  void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, size_t a_convertFormatIndex, Error&& a_error = Error{true}) {
+  void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, FormatIndex a_convertFormatIndex, Error&& a_error = Error{true}) {
     convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, a_options, a_convertFormatIndex, a_error);
   }
 
