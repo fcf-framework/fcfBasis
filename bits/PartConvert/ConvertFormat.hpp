@@ -9,6 +9,13 @@
 namespace fcf{
 
   #ifdef FCF_BASIS_IMPLEMENTATION
+  size_t ConvertFormatBase::_append(TypeIndex a_typeFormatIndex) {
+    std::lock_guard<std::mutex> lock(_mutex());
+    return _indexes().insert({a_typeFormatIndex, _indexes().size()}).first->second;
+  }
+  #endif
+
+  #ifdef FCF_BASIS_IMPLEMENTATION
     ConvertFormatBase::IndexMap& ConvertFormatBase::_indexes() {
       static IndexMap map;
       return map;
@@ -29,9 +36,7 @@ namespace fcf{
 
     std::call_once(flag, []() {
       TypeIndex formatTypeIndex = Type<TFormat>().index();
-      std::lock_guard<std::mutex> lock(_mutex());
-      staticIndex = _indexes().size();
-      _indexes()[formatTypeIndex] = staticIndex;
+      staticIndex = ConvertFormatBase::_append(formatTypeIndex);
    });
 
     return staticIndex;

@@ -2,11 +2,13 @@
 #define _FCF_BASIS__BITS__PART_CONVERT__CONVERT_FORMAT_DECL_HPP___
 
 #include <mutex>
-
+#include "../../bits/PartType/TypeIndex.hpp"
 namespace fcf{
 
   struct FCF_BASIS_API ConvertFormatBase {
     protected:
+      static size_t _append(TypeIndex a_typeFormatIndex);
+    private:
       typedef std::map<TypeIndex, size_t> IndexMap;
       static IndexMap&   _indexes();
       static std::mutex& _mutex();
