@@ -497,6 +497,26 @@
 
 
 
+/**
+ * @def FCF_CONVERTER_GROUP_APPEND_TYPE(am_crossGroup, am_type, am_enableFromConvert, am_enableToConvert)
+ * @brief Appends a type to a converter group (cross-convert).
+ * @details The macro creates an element of the converter group
+ *          fcf::NDetails::ConverterGroupItemRegistrarMarker<am_crossGroup, ...>, which is used
+ *          by FCF_CONVERTER_REGISTRATION to register converters between all items of the group.
+ *
+ *          Converter groups can be nested: any already declared group (am_crossGroup) may itself
+ *          be added as an element (am_type) to another group. In this case the parent group is
+ *          expanded with all items of the appended group, so the resulting group contains the union
+ *          of its own elements and the elements of the nested one.
+ *
+ * @param am_crossGroup The name of the converter group to which the type is added.
+ * @param am_type The type added to the converter group. It can be a regular type as well as another
+ *                converter group, in which case the current group is extended by the items of that group.
+ * @param am_enableFromConvert Optional flag (default: true) that allows conversion FROM the specified type
+ *                             (front convert). Corresponds to fcf::NDetails::ConverterGroupItemRegistrarFlags::ENABLE_FRONT_CONVERT.
+ * @param am_enableToConvert Optional flag (default: true) that allows conversion TO the specified type
+ *                           (back convert). Corresponds to fcf::NDetails::ConverterGroupItemRegistrarFlags::ENABLE_BACK_CONVERT.
+ */
 #ifndef FCF_CONVERTER_GROUP_APPEND_TYPE
 #define FCF_CONVERTER_GROUP_APPEND_TYPE(am_crossGroup, am_type, ...) \
       namespace fcf { \
