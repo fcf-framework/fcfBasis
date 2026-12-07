@@ -19,7 +19,22 @@ namespace fcf {
    * @param a_source Pointer to the source memory.
    * @param a_sourceTypeIndex The TypeIndex of the source data.
    * @param a_options Configuration options for the conversion.
+   * @param a_convertFormatIndex The index of the conversion format used to select the converter.
+   *                             The format index can be obtained in two ways:
+   *                               - by calling the static method fcf::ConvertFormatBasic<TFormat>::index();
+   *                               - by passing an instance of the format class directly, since
+   *                                 fcf::ConvertFormatBasic<TFormat> defines a conversion operator to FormatIndex
+   *                                 (inline operator FormatIndex() const), which returns index().
+   *                             Example:
+   *                               @code
+   *                                 convertFromRuntime<double>(&result, &source, sourceTypeIndex, options, MyConvertFormat::index(), error);
+   *                                 // or implicitly through the conversion operator
+   *                                 convertFromRuntime<double>(&result, &source, sourceTypeIndex, options, MyConvertFormat(), error);
+   *                               @endcode
+   *                             For conversions with the default format use fcf::DefaultConvertFormat::index().
    * @param a_error Error handler to capture conversion issues.
+   * @note Overloads of this function that do not contain the a_convertFormatIndex parameter
+   *       implicitly use fcf::DefaultConvertFormat::index() as the conversion format index.
    */
   template <typename TDestination>
   void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, FormatIndex a_convertFormatIndex, Error& a_error) {
