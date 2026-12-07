@@ -4,15 +4,15 @@
 
 struct ConverterNestedGroupTestInt{};
 FCF_TYPE_REGISTRATION(ConverterNestedGroupTestInt, "ConverterNestedGroupTestInt", 0);
-FCF_CONVERTER_GROUP(ConverterNestedGroupTestInt, int);
-FCF_CONVERTER_GROUP(ConverterNestedGroupTestInt, unsigned int);
+FCF_CONVERTER_GROUP_APPEND_TYPE(ConverterNestedGroupTestInt, int);
+FCF_CONVERTER_GROUP_APPEND_TYPE(ConverterNestedGroupTestInt, unsigned int);
 
 
 struct ConverterNestedGroupTestNumber{};
 FCF_TYPE_REGISTRATION(ConverterNestedGroupTestNumber, "ConverterNestedGroupTestNumber", 0);
-FCF_CONVERTER_GROUP(ConverterNestedGroupTestNumber, ConverterNestedGroupTestInt);
-FCF_CONVERTER_GROUP(ConverterNestedGroupTestNumber, float);
-FCF_CONVERTER_GROUP(ConverterNestedGroupTestNumber, double);
+FCF_CONVERTER_GROUP_APPEND_TYPE(ConverterNestedGroupTestNumber, ConverterNestedGroupTestInt);
+FCF_CONVERTER_GROUP_APPEND_TYPE(ConverterNestedGroupTestNumber, float);
+FCF_CONVERTER_GROUP_APPEND_TYPE(ConverterNestedGroupTestNumber, double);
 
 
 struct ConverterNestedGroupTestStruct {

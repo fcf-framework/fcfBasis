@@ -17,32 +17,32 @@ namespace fcf {
 
 FCF_TYPE_REGISTRATION(fcf::DefaultConvertFormat, "fcf::DefaultConvertFormat", 0);
 
-FCF_CONVERTER_GROUP(DefaultCrossConvert, char);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, const char*, true, false);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, char*, true, false);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, unsigned char);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, short);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, unsigned short);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, int);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, unsigned int);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, long long);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, unsigned long long);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, long int);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, unsigned long int);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, float);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, double);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, long double);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, std::string);
-FCF_CONVERTER_GROUP(DefaultCrossConvert, fcf::Variant);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, char);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, const char*, true, false);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, char*, true, false);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, unsigned char);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, short);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, unsigned short);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, int);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, unsigned int);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, long long);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, unsigned long long);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, long int);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, unsigned long int);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, float);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, double);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, long double);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, std::string);
+FCF_CONVERTER_GROUP_APPEND_TYPE(DefaultCrossConvert, fcf::Variant);
 FCF_CONVERTER_REGISTRATION(DefaultCrossConvert, DefaultCrossConvert);
 
-FCF_CONVERTER_GROUP(IntPointerCrossConvert, int*);
-FCF_CONVERTER_GROUP(IntPointerCrossConvert, unsigned int*);
+FCF_CONVERTER_GROUP_APPEND_TYPE(IntPointerCrossConvert, int*);
+FCF_CONVERTER_GROUP_APPEND_TYPE(IntPointerCrossConvert, unsigned int*);
 FCF_CONVERTER_REGISTRATION(IntPointerCrossConvert, IntPointerCrossConvert);
 
 
-FCF_CONVERTER_GROUP(BoolCrossConvert, bool);
-FCF_CONVERTER_GROUP(BoolCrossConvert, std::string);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BoolCrossConvert, bool);
+FCF_CONVERTER_GROUP_APPEND_TYPE(BoolCrossConvert, std::string);
 FCF_CONVERTER_REGISTRATION(BoolCrossConvert, BoolCrossConvert);
 
 

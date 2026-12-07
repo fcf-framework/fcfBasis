@@ -7,8 +7,8 @@ struct ConverterGroupTestInt{
 
 FCF_TYPE_REGISTRATION(ConverterGroupTestInt, "ConverterGroupTestInt", 0);
 
-FCF_CONVERTER_GROUP(ConverterGroupTestInt, int);
-FCF_CONVERTER_GROUP(ConverterGroupTestInt, unsigned int);
+FCF_CONVERTER_GROUP_APPEND_TYPE(ConverterGroupTestInt, int);
+FCF_CONVERTER_GROUP_APPEND_TYPE(ConverterGroupTestInt, unsigned int);
 
 
 struct ConverterGroupTestNumber{
@@ -16,9 +16,9 @@ struct ConverterGroupTestNumber{
 
 FCF_TYPE_REGISTRATION(ConverterGroupTestNumber, "ConverterGroupTestNumber", 0);
 
-FCF_CONVERTER_GROUP(ConverterGroupTestNumber, ConverterGroupTestInt);
-FCF_CONVERTER_GROUP(ConverterGroupTestNumber, float);
-FCF_CONVERTER_GROUP(ConverterGroupTestNumber, double);
+FCF_CONVERTER_GROUP_APPEND_TYPE(ConverterGroupTestNumber, ConverterGroupTestInt);
+FCF_CONVERTER_GROUP_APPEND_TYPE(ConverterGroupTestNumber, float);
+FCF_CONVERTER_GROUP_APPEND_TYPE(ConverterGroupTestNumber, double);
 
 
 struct ConverterGroupTestIStructFromMode {

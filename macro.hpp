@@ -497,8 +497,8 @@
 
 
 
-#ifndef FCF_CONVERTER_GROUP
-#define FCF_CONVERTER_GROUP(am_crossGroup, am_type, ...) \
+#ifndef FCF_CONVERTER_GROUP_APPEND_TYPE
+#define FCF_CONVERTER_GROUP_APPEND_TYPE(am_crossGroup, am_type, ...) \
       namespace fcf { \
         namespace NDetails { \
           template <>\
