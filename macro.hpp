@@ -534,11 +534,25 @@
 
 
 /**
- * @def FCF_CONVERTER_REGISTRATION_FORCE(am_destinationType, am_sourceType)
- * @brief Forced registration of a converter between two specific types.
- * @details Performs type registration regardless of the FCF_BASIS_IMPLEMENTATION state.
- * @param am_destinationType Destination type.
- * @param am_sourceType Source type.
+ * @def FCF_CONVERTER_REGISTRATION_FORCE(am_destinationType, am_sourceType, ...)
+ * @brief Forced registration of a converter between two types or between converter groups.
+ * @details Performs converter registration regardless of the FCF_BASIS_IMPLEMENTATION state.
+ *          The following argument combinations are supported:
+ *            - type, type   : registers a converter between the specified types (the most common case);
+ *            - GROUP, type  : registers conversions from all items of the am_destinationType group to am_sourceType;
+ *            - type, GROUP  : registers conversions from am_destinationType to all items of the am_sourceType group;
+ *            - GROUP, GROUP : registers conversions between all types of both groups.
+ *          The optional third parameter sets the conversion format. By default fcf::DefaultConvertFormat is used.
+ *          A custom format type must be derived from fcf::ConvertFormatBasic, where the template parameter
+ *          is the type of the new custom format itself:
+ *            @code
+ *              struct MyConvertFormat : public fcf::ConvertFormatBasic<MyConvertFormat> { };
+ *              FCF_TYPE_REGISTRATION(MyConvertFormat, "MyConvertFormat", 0);
+ *              FCF_CONVERTER_REGISTRATION_FORCE(double, std::string, MyConvertFormat);
+ *            @endcode
+ * @param am_destinationType Destination type or converter group.
+ * @param am_sourceType Source type or converter group.
+ * @param am_format Optional conversion format (fcf::DefaultConvertFormat by default).
  */
 #define FCF_CONVERTER_REGISTRATION_FORCE(am_destinationType, am_sourceType, ...) \
   namespace fcf { \
@@ -550,10 +564,25 @@
   }\
 
 /**
- * @def FCF_CONVERTER_REGISTRATION(am_destinationType, am_sourceType)
- * @brief Registration of a converter between two types. If FCF_BASIS_IMPLEMENTATION is not defined, the macro expands to an empty action.
- * @param am_destinationType Destination type.
- * @param am_sourceType Source type.
+ * @def FCF_CONVERTER_REGISTRATION(am_destinationType, am_sourceType, ...)
+ * @brief Registration of a converter between two types or between converter groups.
+ *        If FCF_BASIS_IMPLEMENTATION is not defined, the macro expands to an empty action.
+ * @details The following argument combinations are supported:
+ *            - type, type   : registers a converter between the specified types (the most common case);
+ *            - GROUP, type  : registers conversions from all items of the am_destinationType group to am_sourceType;
+ *            - type, GROUP  : registers conversions from am_destinationType to all items of the am_sourceType group;
+ *            - GROUP, GROUP : registers conversions between all types of both groups.
+ *          The optional third parameter sets the conversion format. By default fcf::DefaultConvertFormat is used.
+ *          A custom format type must be derived from fcf::ConvertFormatBasic, where the template parameter
+ *          is the type of the new custom format itself:
+ *            @code
+ *              struct MyConvertFormat : public fcf::ConvertFormatBasic<MyConvertFormat> { };
+ *              FCF_TYPE_REGISTRATION(MyConvertFormat, "MyConvertFormat", 0);
+ *              FCF_CONVERTER_REGISTRATION(BuiltinConverterGroup, MyJsonConverterGroup, MyConvertFormat);
+ *            @endcode
+ * @param am_destinationType Destination type or converter group.
+ * @param am_sourceType Source type or converter group.
+ * @param am_format Optional conversion format (fcf::DefaultConvertFormat by default).
  */
 #ifdef FCF_BASIS_IMPLEMENTATION
   #define FCF_CONVERTER_REGISTRATION(am_destinationType, am_sourceType, ...) \
