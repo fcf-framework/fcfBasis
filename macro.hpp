@@ -534,7 +534,7 @@
 
 
 /**
- * @def FCF_CONVERTER_REGISTRATION_FORCE(am_destinationType, am_sourceType, ...)
+ * @def FCF_CONVERTER_REGISTRATION_FORCE(am_destinationType, am_sourceType, am_format = fcf::DefaultConvertFormat)
  * @brief Forced registration of a converter between two types or between converter groups.
  * @details Performs converter registration regardless of the FCF_BASIS_IMPLEMENTATION state.
  *          The following argument combinations are supported:
@@ -564,7 +564,7 @@
   }\
 
 /**
- * @def FCF_CONVERTER_REGISTRATION(am_destinationType, am_sourceType, ...)
+ * @def FCF_CONVERTER_REGISTRATION(am_destinationType, am_sourceType, am_format = fcf::DefaultConvertFormat)
  * @brief Registration of a converter between two types or between converter groups.
  *        If FCF_BASIS_IMPLEMENTATION is not defined, the macro expands to an empty action.
  * @details The following argument combinations are supported:
