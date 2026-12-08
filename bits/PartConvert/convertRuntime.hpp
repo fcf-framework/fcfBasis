@@ -53,7 +53,7 @@ namespace fcf {
    * @brief Overload of convertFromRuntime with rvalue error reference.
    */
   template <typename TDestination>
-  void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, FormatIndex a_convertFormatIndex, Error&& a_error = Error{true}) {
+  inline void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, FormatIndex a_convertFormatIndex, Error&& a_error = Error{true}) {
     convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, a_options, a_convertFormatIndex, a_error);
   }
 
@@ -61,7 +61,7 @@ namespace fcf {
    * @brief Overload of convertFromRuntime with rvalue error reference.
    */
   template <typename TDestination>
-  void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error& a_error) {
+  inline void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error& a_error) {
     convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, a_options, DefaultConvertFormat::index(), a_error);
   }
 
@@ -69,7 +69,7 @@ namespace fcf {
    * @brief Overload of convertFromRuntime with rvalue error reference.
    */
   template <typename TDestination>
-  void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error&& a_error = Error{true}) {
+  inline void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, ConvertOptions& a_options, Error&& a_error = Error{true}) {
     convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, a_options, DefaultConvertFormat::index(), a_error);
   }
 
@@ -77,7 +77,7 @@ namespace fcf {
    * @brief Overload of convertFromRuntime with rvalue error reference.
    */
   template <typename TDestination>
-  void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, FormatIndex a_formatIndex, Error& a_error) {
+  inline void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, FormatIndex a_formatIndex, Error& a_error) {
     ConvertOptions co;
     convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, co, a_formatIndex, a_error);
   }
@@ -86,7 +86,7 @@ namespace fcf {
    * @brief Overload of convertFromRuntime with rvalue error reference.
    */
   template <typename TDestination>
-  void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, FormatIndex a_formatIndex, Error&& a_error = Error{true}) {
+  inline void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, FormatIndex a_formatIndex, Error&& a_error = Error{true}) {
     ConvertOptions co;
     convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, co, a_formatIndex, a_error);
   }
@@ -95,7 +95,7 @@ namespace fcf {
    * @brief Overload of convertFromRuntime with default ConvertOptions.
    */
   template <typename TDestination>
-  void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, Error& a_error) {
+  inline void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, Error& a_error) {
     ConvertOptions co;
     convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, co, a_error);
   }
@@ -104,7 +104,7 @@ namespace fcf {
    * @brief Overload of convertFromRuntime with default ConvertOptions and rvalue error reference.
    */
   template <typename TDestination>
-  void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
+  inline void convertFromRuntime(TDestination* a_destinationData, const void* a_source, TypeIndex a_sourceTypeIndex, Error&& a_error = Error{true}) {
     ConvertOptions co;
     convertFromRuntime(a_destinationData, a_source, a_sourceTypeIndex, co, a_error);
   }
@@ -150,7 +150,7 @@ namespace fcf {
    * @brief Overload of convertToRuntime with rvalue error reference.
    */
   template <typename TSource>
-  void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, ConvertOptions& a_options, FormatIndex a_convertFormatIndex, Error&& a_error = Error{true}) {
+  inline void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, ConvertOptions& a_options, FormatIndex a_convertFormatIndex, Error&& a_error = Error{true}) {
     convertToRuntime(a_destinationData, a_destinationTypeIndex, a_source, a_options, a_convertFormatIndex, a_error);
   }
 
@@ -158,7 +158,7 @@ namespace fcf {
    * @brief Overload of convertToRuntime with the default convert format.
    */
   template <typename TSource>
-  void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, ConvertOptions& a_options, Error& a_error) {
+  inline void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, ConvertOptions& a_options, Error& a_error) {
     convertToRuntime(a_destinationData, a_destinationTypeIndex, a_source, a_options, DefaultConvertFormat::index(), a_error);
   }
 
@@ -166,7 +166,7 @@ namespace fcf {
    * @brief Overload of convertToRuntime with the default convert format and rvalue error reference.
    */
   template <typename TSource>
-  void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, ConvertOptions& a_options, Error&& a_error = Error{true}) {
+  inline void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, ConvertOptions& a_options, Error&& a_error = Error{true}) {
     convertToRuntime(a_destinationData, a_destinationTypeIndex, a_source, a_options, DefaultConvertFormat::index(), a_error);
   }
 
@@ -174,7 +174,7 @@ namespace fcf {
    * @brief Overload of convertToRuntime with default ConvertOptions.
    */
   template <typename TSource>
-  void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, FormatIndex a_formatIndex, Error& a_error) {
+  inline void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, FormatIndex a_formatIndex, Error& a_error) {
     ConvertOptions co;
     convertToRuntime(a_destinationData, a_destinationTypeIndex, a_source, co, a_formatIndex, a_error);
   }
@@ -183,7 +183,7 @@ namespace fcf {
    * @brief Overload of convertToRuntime with default ConvertOptions and rvalue error reference.
    */
   template <typename TSource>
-  void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, FormatIndex a_formatIndex, Error&& a_error = Error{true}) {
+  inline void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, FormatIndex a_formatIndex, Error&& a_error = Error{true}) {
     ConvertOptions co;
     convertToRuntime(a_destinationData, a_destinationTypeIndex, a_source, co, a_formatIndex, a_error);
   }
@@ -192,7 +192,7 @@ namespace fcf {
    * @brief Overload of convertToRuntime with default ConvertOptions and the default convert format.
    */
   template <typename TSource>
-  void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, Error& a_error) {
+  inline void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, Error& a_error) {
     ConvertOptions co;
     convertToRuntime(a_destinationData, a_destinationTypeIndex, a_source, co, a_error);
   }
@@ -201,7 +201,7 @@ namespace fcf {
    * @brief Overload of convertToRuntime with default ConvertOptions and rvalue error reference.
    */
   template <typename TSource>
-  void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, Error&& a_error = Error{true}) {
+  inline void convertToRuntime(void* a_destinationData, TypeIndex a_destinationTypeIndex, const TSource* a_source, Error&& a_error = Error{true}) {
     ConvertOptions co;
     convertToRuntime(a_destinationData, a_destinationTypeIndex, a_source, co, a_error);
   }
