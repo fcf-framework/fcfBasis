@@ -7,8 +7,8 @@ namespace fcf{
     CL_ALL_LOW                = 0,
     CL_ALL                    = 1,
     CL_DIRECT_SOURCE_LOW      = 2,
-    CL_DIRECT_SOURCE          = 3,
-    CL_DIRECT_DESTINATION_LOW = 4,
+    CL_DIRECT_DESTINATION_LOW = 3,
+    CL_DIRECT_SOURCE          = 4,
     CL_DIRECT_DESTINATION     = 5,
     CL_DIRECT_LOW             = 6,
     CL_DIRECT                 = 7
