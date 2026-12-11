@@ -18,8 +18,8 @@ namespace fcf{
     if (TFormat::index() >= dstti->backConverters.size()) {
       dstti->backConverters.resize(TFormat::index()+1);
     }
-    srcti->converters[TFormat()][dstti->index] = (ConvertFunction)NDetails::convertWrapper<TDestination, TSource>;
-    dstti->backConverters[TFormat()][srcti->index] = (ConvertFunction)NDetails::convertWrapper<TDestination, TSource>;
+    srcti->converters[TFormat()][dstti->index] = (ConvertFunction)NDetails::convertWrapper<TDestination, TSource, TFormat>;
+    dstti->backConverters[TFormat()][srcti->index] = (ConvertFunction)NDetails::convertWrapper<TDestination, TSource, TFormat>;
   }
   FCF_ATTRIBUTE_MINIMIZE_END
 

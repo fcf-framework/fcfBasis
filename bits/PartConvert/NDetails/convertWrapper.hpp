@@ -6,9 +6,9 @@
 namespace fcf { 
   namespace NDetails {
 
-    template <typename TDest, typename TSrc>
+    template <typename TDest, typename TSrc, typename TFormat>
     void convertWrapper(TDest* a_dst, const TSrc* a_src, ConvertOptions& a_options, Error& a_error) {
-      ConvertSelector<TDest, TSrc>()(*a_dst, *a_src, a_options, a_error);
+      ConvertSelector<TDest, TSrc, TFormat>()(*a_dst, *a_src, a_options, a_error);
     }
 
   } // NDetails namespace
